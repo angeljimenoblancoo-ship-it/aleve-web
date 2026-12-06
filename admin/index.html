@@ -102,6 +102,8 @@ body[data-role=coach] .fd{display:none!important}
 .bt.danger:hover{background:var(--bad);border-color:var(--bad);color:#fff}
 .bt.wa{border-color:rgba(34,197,94,.38);color:#86efac;background:rgba(34,197,94,.09)}
 .bt.wa:hover{background:var(--ok);border-color:var(--ok);color:#060409}
+.bt.xl{border-color:rgba(16,185,129,.42);color:#6ee7b7;background:rgba(16,185,129,.1)}
+.bt.xl:hover{background:#10b981;border-color:#10b981;color:#060409}
 .bt svg{width:15px;height:15px;flex:none}
 
 /* Inputs */
@@ -654,7 +656,10 @@ label{display:grid;gap:6px;color:var(--mut);font:500 .8rem var(--body)}
       <div class="card">
         <div class="card-head">
           <h3>Últimos ingresos</h3>
-          <button class="bt s" id="refRec" type="button">Actualizar</button>
+          <div class="li-act">
+            <button class="bt s xl" id="xlIng" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Excel hoy</button>
+            <button class="bt s" id="refRec" type="button">Actualizar</button>
+          </div>
         </div>
         <div id="rec"></div>
       </div>
@@ -678,6 +683,7 @@ label{display:grid;gap:6px;color:var(--mut);font:500 .8rem var(--body)}
       <div class="card">
         <div class="card-head">
           <h3>Directorio de socios <span class="b" id="mCount" style="margin-left:6px">0</span></h3>
+          <button class="bt s xl" id="xlSoc" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar Excel</button>
         </div>
         <label>Buscar por nombre o DNI<input id="q" placeholder="Ej. Lucía o 70000001"></label>
         <div class="filters" id="mFilters" role="group" aria-label="Filtrar socios">
@@ -746,7 +752,10 @@ label{display:grid;gap:6px;color:var(--mut);font:500 .8rem var(--body)}
       <div class="card">
         <div class="card-head">
           <h3>Lista de asistencia del día</h3>
-          <button class="bt s" id="refAtt" type="button">Actualizar</button>
+          <div class="li-act">
+            <button class="bt s xl" id="xlAtt" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar Excel</button>
+            <button class="bt s" id="refAtt" type="button">Actualizar</button>
+          </div>
         </div>
         <div id="at"></div>
       </div>
@@ -777,11 +786,17 @@ label{display:grid;gap:6px;color:var(--mut);font:500 .8rem var(--body)}
 
       <div class="grid-2">
         <div class="card">
-          <div class="card-head"><h3>Resumen de hoy</h3></div>
+          <div class="card-head">
+            <h3>Resumen de hoy</h3>
+            <button class="bt s xl" id="xlCashDay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Excel hoy</button>
+          </div>
           <div id="cah"></div>
         </div>
         <div class="card">
-          <div class="card-head"><h3>Resumen del mes</h3></div>
+          <div class="card-head">
+            <h3>Resumen del mes</h3>
+            <button class="bt s xl" id="xlCashMon" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Excel mes</button>
+          </div>
           <div id="cam"></div>
         </div>
       </div>
@@ -827,7 +842,10 @@ label{display:grid;gap:6px;color:var(--mut);font:500 .8rem var(--body)}
         <p class="m" id="hm"></p>
       </div>
       <div class="card">
-        <div class="card-head"><h3>Programación semanal</h3></div>
+        <div class="card-head">
+          <h3>Programación semanal</h3>
+          <button class="bt s xl" id="xlSched" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar Excel</button>
+        </div>
         <div id="hl"></div>
       </div>
     </section>
@@ -893,6 +911,64 @@ function toast(msg,bad=false){
   const t=$('#toast');t.textContent=msg;t.className='toast on'+(bad?' bad':'');
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),3200);
 }
+
+// ==================== EXPORTADOR EXCEL REAL (.XLSX, SIN DEPENDENCIAS) ====================
+const XLSX=(()=>{
+  const enc=new TextEncoder();
+  const CRC=new Uint32Array(256);
+  for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);CRC[i]=c>>>0}
+  const crc32=b=>{let c=0xffffffff;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xffffffff)>>>0};
+  const xesc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const colName=n=>{let s='';for(n++;n>0;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
+  function makeSheet(rows,moneyCols=[]){
+    const widths=[];
+    rows.forEach(r=>r.forEach((v,c)=>{const l=String(v??'').length;widths[c]=Math.min(48,Math.max(widths[c]||10,l+4))}));
+    const colsXml=widths.length?'<cols>'+widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')+'</cols>':'';
+    const body=rows.map((r,ri)=>{
+      const cells=r.map((v,ci)=>{
+        const ref=colName(ci)+(ri+1);
+        const isHdr=ri===0;
+        const isNum=typeof v==='number'&&Number.isFinite(v);
+        const st=isHdr?1:(isNum&&moneyCols.includes(ci)?2:0);
+        if(isNum)return`<c r="${ref}" s="${st}"><v>${v}</v></c>`;
+        return`<c r="${ref}" t="inlineStr" s="${st}"><is><t xml:space="preserve">${xesc(v)}</t></is></c>`;
+      }).join('');
+      return`<row r="${ri+1}"${ri===0?' ht="24" customHeight="1"':''}>${cells}</row>`;
+    }).join('');
+    return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${colsXml}<sheetData>${body}</sheetData></worksheet>`;
+  }
+  function zip(entries){
+    const parts=[],central=[];let off=0;
+    const u16=v=>[v&255,(v>>>8)&255],u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+    for(const [name,txt] of entries){
+      const nb=enc.encode(name),db=enc.encode(txt),cr=crc32(db);
+      const lh=new Uint8Array([0x50,0x4b,3,4,20,0,0,8,0,0,0,0,0,0,...u32(cr),...u32(db.length),...u32(db.length),...u16(nb.length),0,0,...nb]);
+      parts.push(lh,db);
+      central.push(new Uint8Array([0x50,0x4b,1,2,20,0,20,0,0,8,0,0,0,0,0,0,...u32(cr),...u32(db.length),...u32(db.length),...u16(nb.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(off),...nb]));
+      off+=lh.length+db.length;
+    }
+    const cdSize=central.reduce((a,b)=>a+b.length,0);
+    const eocd=new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(entries.length),...u16(entries.length),...u32(cdSize),...u32(off),0,0]);
+    return new Blob([...parts,...central,eocd],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
+  function download(filename,sheets){
+    const safeSheets=sheets.map((s,i)=>({...s,name:String(s.name||('Hoja'+(i+1))).replace(/[\\/*?:[\]]/g,'').slice(0,31)}));
+    const files=[
+      ['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${safeSheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+      ['_rels/.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/workbook" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${safeSheets.map((s,i)=>`<sheet name="${xesc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+      ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${safeSheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${safeSheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+      ['xl/styles.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;S/ &quot;#,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1B1426"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>`],
+      ...safeSheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,makeSheet(s.rows,s.moneyCols||[])])
+    ];
+    const url=URL.createObjectURL(zip(files));
+    const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+  }
+  return{download};
+})();
+const fmtLimaDT=iso=>iso?new Date(iso).toLocaleString('es-PE',{timeZone:'America/Lima',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const fmtLimaT=iso=>iso?new Date(iso).toLocaleTimeString('es-PE',{timeZone:'America/Lima',hour:'2-digit',minute:'2-digit'}):'';
 
 // Reloj de Lima
 function tickClock(){
@@ -1316,6 +1392,78 @@ $('#nl').addEventListener('click',async e=>{
 });
 
 sb.auth.getSession().then(({data:{session}})=>{if(session)enter(session.user)});
+
+// ==================== BOTONES DESCARGA EXCEL (.XLSX) ====================
+$('#xlIng').addEventListener('click',async()=>{
+  const d=today();
+  const {data,error}=await sb.from('checkins').select('at,members(full_name,dni)').gte('at',d+'T00:00:00-05:00').order('at',{ascending:false});
+  if(error)return toast('No se pudo exportar: '+error.message,true);
+  const rows=[['Fecha y hora','Nombre completo','DNI'],...(data||[]).map(r=>[fmtLimaDT(r.at),r.members?.full_name||'',r.members?.dni||''])];
+  XLSX.download(`ALEVE-Ingresos-${d}.xlsx`,[{name:'Ingresos hoy',rows}]);
+  toast(`Excel de ingresos descargado (${rows.length-1} registros).`);
+});
+
+$('#xlSoc').addEventListener('click',async()=>{
+  const {data,error}=await sb.from('member_status').select('dni,full_name,phone,ends_on').order('full_name').limit(2000);
+  if(error)return toast('No se pudo exportar: '+error.message,true);
+  const rows=[['DNI','Nombre completo','Teléfono','Estado','Vence el','Días restantes']];
+  (data||[]).forEach(m=>{
+    const diff=daysDiff(m.ends_on);
+    const st=!m.ends_on?'Sin plan':diff<0?'Vencido':diff<=5?'Por vencer':'Vigente';
+    rows.push([m.dni||'',m.full_name||'',m.phone||'',st,m.ends_on?fdate(m.ends_on):'—',diff===null?'':diff]);
+  });
+  XLSX.download(`ALEVE-Socios-${today()}.xlsx`,[{name:'Socios',rows}]);
+  toast(`Excel de socios descargado (${rows.length-1} socios).`);
+});
+
+$('#xlAtt').addEventListener('click',async()=>{
+  const {data,error}=await sb.rpc('coach_attendance');
+  if(error)return toast('No se pudo exportar: '+error.message,true);
+  const rows=[['#','Nombre','Hora de ingreso','Estado','Primera vez'],...(data||[]).map((r,i)=>[i+1,r.full_name||'',fmtLimaT(r.at),r.active?'Vigente':'Vencido',r.first_visit?'Sí':'No'])];
+  XLSX.download(`ALEVE-Asistencia-${today()}.xlsx`,[{name:'Asistencia hoy',rows}]);
+  toast(`Excel de asistencia descargado (${rows.length-1} personas).`);
+});
+
+async function exportCash(from,label,fname){
+  const [p,m]=await Promise.all([
+    sb.from('payments').select('paid_at,amount,method,members(full_name,dni)').gte('paid_at',from).order('paid_at',{ascending:false}),
+    sb.from('cash_movements').select('at,kind,concept,amount,method').gte('at',from).order('at',{ascending:false})
+  ]);
+  if(p.error||m.error)return toast('No se pudo exportar caja.',true);
+  const pays=p.data||[],mvs=m.data||[],byM={};
+  let inc=0,oth=0,out=0;
+  pays.forEach(x=>{const a=Number(x.amount||0);inc+=a;byM[x.method]=(byM[x.method]||0)+a});
+  mvs.forEach(x=>{const a=Number(x.amount||0);if(x.kind==='gasto'){out+=a;byM[x.method]=(byM[x.method]||0)-a}else{oth+=a;byM[x.method]=(byM[x.method]||0)+a}});
+  const resumen=[
+    ['Concepto ('+label+')','Monto (S/)'],
+    ['Cobros de membresías',inc],
+    ['Otros ingresos',oth],
+    ['Gastos',-out],
+    ['TOTAL NETO EN CAJA',inc+oth-out],
+    ['',''],
+    ['Desglose por método','Monto (S/)'],
+    ...Object.entries(byM).map(([k,v])=>[k.charAt(0).toUpperCase()+k.slice(1),v])
+  ];
+  const cobros=[['Fecha y hora','Socio','DNI','Método','Monto (S/)'],...pays.map(x=>[fmtLimaDT(x.paid_at),x.members?.full_name||'',x.members?.dni||'',x.method||'',Number(x.amount||0)])];
+  const movRows=[['Fecha y hora','Tipo','Concepto','Método','Monto (S/)'],...mvs.map(x=>[fmtLimaDT(x.at),x.kind==='gasto'?'Gasto':'Ingreso',x.concept||'',x.method||'',(x.kind==='gasto'?-1:1)*Number(x.amount||0)])];
+  XLSX.download(fname,[
+    {name:'Resumen',rows:resumen,moneyCols:[1]},
+    {name:'Cobros membresias',rows:cobros,moneyCols:[4]},
+    {name:'Movimientos caja',rows:movRows,moneyCols:[4]}
+  ]);
+  toast(`Excel de caja (${label.toLowerCase()}) descargado.`);
+}
+$('#xlCashDay').addEventListener('click',()=>{const d=today();exportCash(d+'T00:00:00-05:00','Hoy '+fdate(d),`ALEVE-Caja-Hoy-${d}.xlsx`)});
+$('#xlCashMon').addEventListener('click',()=>{const d=today();exportCash(d.slice(0,8)+'01T00:00:00-05:00','Mes '+d.slice(0,7),`ALEVE-Caja-Mes-${d.slice(0,7)}.xlsx`)});
+
+$('#xlSched').addEventListener('click',async()=>{
+  const {data,error}=await sb.from('schedule').select('dow,at,kind,coach,active').order('dow').order('at');
+  if(error)return toast('No se pudo exportar horarios.',true);
+  const dMap=Object.fromEntries(DOW);
+  const rows=[['Día','Hora','Disciplina','Instructor(a)','Estado'],...(data||[]).map(x=>[dMap[String(x.dow)]||x.dow,String(x.at).slice(0,5),x.kind==='cycling'?'ALÉVÉ Cycling':'FB Boxing',x.coach||'',x.active?'Activa':'Inactiva'])];
+  XLSX.download(`ALEVE-Horarios-${today()}.xlsx`,[{name:'Horarios',rows}]);
+  toast(`Excel de horarios descargado (${rows.length-1} clases).`);
+});
 </script>
 </body>
 </html>
