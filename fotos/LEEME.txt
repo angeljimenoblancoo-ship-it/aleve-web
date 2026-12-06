@@ -1,0 +1,12 @@
+Fotos y logos de la web
+-----------------------
+Nombres que lee la página (todas .jpg):
+  estudio.jpg    sala de cycling (fondo de la portada y de la pantalla de carga)
+  fachada.jpg    fachada con letrero y número (Cómo llegar)
+  recepcion.jpg, cortina.jpg, letrero.jpg   galería de la sala
+  fblogo.jpg     logo de FB Boxing
+  flyer.jpg      afiche de ALÉVÉ y FB Boxing (primera noticia)
+
+Reemplaza un archivo con el mismo nombre para cambiar esa imagen. Si falta alguno,
+la página usa la copia que lleva incluida. Tamaño recomendado: unos 900 px de ancho
+y menos de 200 KB.
