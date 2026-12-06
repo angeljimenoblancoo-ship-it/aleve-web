@@ -930,8 +930,8 @@ const D={staff:[],plans:[
     D.payments.push({id:'p'+id,member_id:id,amount:p.price,method:['yape','efectivo','plin','yape','efectivo','transferencia','yape'][i%7],paid_at:iso(Math.min(i,5),10+i%3,15)})}});
 [['m1',6,5],['m2',7,12],['m3',17,40]].forEach(([m,h,mi],i)=>D.checkins.push({id:'c'+i,member_id:m,at:iso(0,h,mi)}));
 D.cash_movements.push({id:'x1',kind:'ingreso',concept:'Venta de agua',amount:5,method:'efectivo',at:iso(0,8,0)},{id:'x2',kind:'gasto',concept:'Compra de toallas',amount:30,method:'yape',at:iso(0,9,0)});
-const WK={1:'07:00c,09:00c,18:30c,20:30c',2:'07:00c,09:00c,18:30c,20:30c',3:'07:00c,09:00c,18:30c,20:30c',4:'07:00c,09:00c,18:30c,20:30c',5:'07:00c,09:00c,18:30c,20:30c',6:'07:00c,09:00c'};
-let sid=0;Object.keys(WK).forEach(d=>WK[d].split(',').forEach(s=>D.schedule.push({id:++sid,dow:+d,at:s.slice(0,5)+':00',kind:s.endsWith('c')?'cycling':'boxeo',coach:s.endsWith('c')?'Ale Mendoza':null,active:true})));
+const WK={1:'07:00c,09:00c,18:30c,20:00c|Yanina',2:'07:00c,09:00c,18:30c,20:00c|Yanina',3:'07:00c,09:00c,18:30c,20:00c|Yanina',4:'07:00c,09:00c,18:30c,20:00c|Yanina',5:'07:00c,09:00c,18:30c,20:00c|Yanina',6:'07:00c,09:00c'};
+let sid=0;Object.keys(WK).forEach(d=>WK[d].split(',').forEach(s=>{const[slot,who]=s.split('|');D.schedule.push({id:++sid,dow:+d,at:slot.slice(0,5)+':00',kind:slot.endsWith('c')?'cycling':'boxeo',coach:who||(slot.endsWith('c')?'Ale Mendoza':null),active:true})}));
 D.plans.forEach(p=>p.discipline='cycling');
 D.plans.push({id:6,name:'FB Boxing mensual',price:120,days:30,description:'12 clases al mes. Desde los 5 años.',active:true,featured:false,discipline:'boxeo'});
 const pic=c=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="${c}"/><text x="200" y="220" font-size="64" text-anchor="middle" fill="#fff" font-family="Arial Black">ALÉVÉ</text></svg>`);
