@@ -1791,7 +1791,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
             <h2>ALÉVÉ <span>Cycling</span></h2>
           </div>
           <ul class="bn">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-3.5-3-5.5-3-8.5 3 1.5 6 5 6 10a9 9 0 1 1-18 0c0-4 2.5-7 5-9 .5 2 1.5 3 2 3.5"/></svg>Quema calorías en 45 minutos intensos</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-3.5-3-5.5-3-8.5 3 1.5 6 5 6 10a9 9 0 1 1-18 0c0-4 2.5-7 5-9 .5 2 1.5 3 2 3.5"/></svg>Quema calorías en 50 minutos intensos</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Mejora tu resistencia cardiovascular</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Entrena al ritmo de la música y luces neón</li>
           </ul>
@@ -1843,7 +1843,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
     <div class="cyc-top">
       <div class="sec-head" style="margin-bottom:0">
         <div class="k"><b>01</b><span class="mono">ALÉVÉ / Indoor cycling</span></div>
-        <h2>45 minutos, <em>cuatro tramos.</em></h2>
+        <h2>50 minutos, <em>cuatro tramos.</em></h2>
         <p class="lead">Luces neón bajas, música envolvente y un grupo que te empuja cuando las piernas dicen basta. En cada bici tú regulas la resistencia y marcas tu ritmo.</p>
       </div>
       <div class="gauge-card">
@@ -1870,7 +1870,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
       <div class="a"><ul class="ph" id="ph"></ul></div>
       <div class="b">
         <div class="chart-card">
-          <svg class="chart" id="chart" viewBox="0 0 640 265" role="img" aria-label="Perfil de cadencia durante una clase de 45 minutos">
+          <svg class="chart" id="chart" viewBox="0 0 640 265" role="img" aria-label="Perfil de cadencia durante una clase de 50 minutos">
             <defs>
               <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#ff2d95" stop-opacity=".32"/>
@@ -2298,21 +2298,21 @@ afterReady(()=>setTimeout(()=>setRpm(85),380));
 // Perfil de la clase (interactivo)
 const PH=[
   {n:'Calentamiento',a:0,b:8,d:'Entras en ritmo y sueltas las piernas mientras la música te va encendiendo.'},
-  {n:'Subida',a:8,b:26,d:'Sube la resistencia, arden las piernas y el grupo te sostiene.'},
-  {n:'Sprint',a:26,b:38,d:'Aquí se da todo lo que se tiene. Es el momento en que cambia el día.'},
-  {n:'Enfriamiento',a:38,b:45,d:'Bajas pulsaciones, estiras y sales respirando hondo.'}
+  {n:'Subida',a:8,b:28,d:'Sube la resistencia, arden las piernas y el grupo te sostiene.'},
+  {n:'Sprint',a:28,b:42,d:'Aquí se da todo lo que se tiene. Es el momento en que cambia el día.'},
+  {n:'Enfriamiento',a:42,b:50,d:'Bajas pulsaciones, estiras y sales respirando hondo.'}
 ];
-const PT=[[0,60],[4,68],[8,78],[11,84],[14,80],[17,90],[20,86],[23,94],[26,96],[28,104],[30,92],[32,108],[34,96],[36,110],[38,100],[41,80],[45,62]];
-const L=44,Rr=624,T=16,B=228,X=m=>L+m/45*(Rr-L),Yy=r=>B-(r-50)/70*(B-T);
+const PT=[[0,60],[4,68],[8,78],[12,84],[15,80],[19,90],[22,86],[25,94],[28,96],[31,104],[33,92],[36,108],[38,96],[40,110],[42,100],[46,80],[50,62]];
+const L=44,Rr=624,T=16,B=228,X=m=>L+m/50*(Rr-L),Yy=r=>B-(r-50)/70*(B-T);
 const rpmAt=m=>{for(let i=1;i<PT.length;i++)if(m<=PT[i][0]){const[a,b]=[PT[i-1],PT[i]];return a[1]+(b[1]-a[1])*(m-a[0])/(b[0]-a[0])}return PT.at(-1)[1]};
 const phAt=m=>{const i=PH.findIndex(p=>m<p.b);return i<0?3:i};
 const ch=$('#chart');
 const el=(n,at)=>{const e=document.createElementNS(SV,n);for(const k in at)e.setAttribute(k,at[k]);ch.appendChild(e);return e};
 PH.forEach(p=>el('rect',{class:'bd',x:X(p.a),y:T,width:X(p.b)-X(p.a),height:B-T,rx:4}));
 [60,80,100,120].forEach(r=>{el('line',{class:'gr',x1:L,x2:Rr,y1:Yy(r),y2:Yy(r)});el('text',{x:L-8,y:Yy(r)+3,'text-anchor':'end'}).textContent=r});
-[0,15,30,45].forEach(m=>{el('line',{class:'gr',x1:X(m),x2:X(m),y1:B,y2:B+5});el('text',{x:X(m),y:B+20,'text-anchor':m?'middle':'start'}).textContent=m+' min'});
+[0,10,25,40,50].forEach(m=>{el('line',{class:'gr',x1:X(m),x2:X(m),y1:B,y2:B+5});el('text',{x:X(m),y:B+20,'text-anchor':m===0?'start':m===50?'end':'middle'}).textContent=m+' min'});
 const lineD='M'+PT.map(p=>X(p[0]).toFixed(1)+' '+Yy(p[1]).toFixed(1)).join('L');
-el('path',{class:'area',d:lineD+`L${X(45).toFixed(1)} ${B}L${X(0).toFixed(1)} ${B}Z`});
+el('path',{class:'area',d:lineD+`L${X(50).toFixed(1)} ${B}L${X(0).toFixed(1)} ${B}Z`});
 el('path',{class:'ln',pathLength:1,d:lineD});
 const cur=el('line',{class:'cur',y1:T,y2:B}),pt=el('circle',{class:'pt',r:5.5});
 PH.forEach((p,i)=>{
@@ -2334,12 +2334,12 @@ function focusPh(i,m){
 }
 function scrub(e){
   const r=ch.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*640;
-  const m=Math.max(0,Math.min(45,(x-L)/(Rr-L)*45));
+  const m=Math.max(0,Math.min(50,(x-L)/(Rr-L)*50));
   focusPh(phAt(m),m);
 }
 ch.addEventListener('pointermove',scrub);
 ch.addEventListener('pointerdown',scrub);
-focusPh(1,16);
+focusPh(1,18);
 
 // Horarios de ALÉVÉ en vivo (hora de Lima). Se leen de la base de datos; si falla, se usan los de WK
 let SCH={};
