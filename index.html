@@ -934,6 +934,84 @@ html:not(.ld) #ld{pointer-events:none}
 .open.off .dot{background:#78716c;animation:none}
 @keyframes pu2{0%{box-shadow:0 0 0 0 rgba(34,197,94,.65)}70%,100%{box-shadow:0 0 0 9px transparent}}
 
+/* Galería de videos FB Boxing */
+.fb-reels-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;
+  margin-top:clamp(34px,4.5vw,50px);
+  padding-top:26px;
+  border-top:1px solid rgba(240,40,58,.2);
+}
+.fb-reels-head h3{font-size:clamp(1.65rem,3vw,2.2rem);color:#fff}
+.fb-reels-head h3 em{font-style:normal;color:var(--red-hi)}
+.fb-reels{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-top:18px;
+}
+@media(max-width:860px){
+  .fb-reels{
+    grid-auto-flow:column;
+    grid-template-columns:none;
+    grid-auto-columns:minmax(255px,78vw);
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+    padding-bottom:6px;
+  }
+  .fb-reels::-webkit-scrollbar{display:none}
+}
+.fb-reel{
+  position:relative;
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  background:#090508;
+  border:1px solid rgba(240,40,58,.32);
+  box-shadow:0 18px 42px -18px rgba(240,40,58,.32);
+  display:flex;
+  flex-direction:column;
+  scroll-snap-align:start;
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.fb-reel:hover{border-color:rgba(240,40,58,.65);transform:translateY(-2px);box-shadow:0 22px 48px -16px rgba(240,40,58,.46)}
+.fb-reel video{
+  display:block;
+  width:100%;
+  aspect-ratio:9/15;
+  object-fit:cover;
+  background:#060409;
+}
+.fb-reel-cap{
+  padding:13px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:linear-gradient(180deg,rgba(240,40,58,.08),rgba(14,7,10,.96));
+  border-top:1px solid rgba(240,40,58,.18);
+}
+.fb-reel-cap b{font:700 .9rem var(--body);color:#fff}
+.fb-reel-cap span{font:600 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red-hi);white-space:nowrap}
+.fb-cred{
+  margin-top:20px;
+  padding:18px 22px;
+  border-radius:var(--r-md);
+  background:linear-gradient(120deg,rgba(240,40,58,.12),rgba(14,7,10,.88) 65%);
+  border:1px solid rgba(240,40,58,.32);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;
+}
+.fb-cred-tx{display:grid;gap:3px}
+.fb-cred-tx b{font:800 1.2rem/1.05 var(--disp);letter-spacing:.03em;text-transform:uppercase;color:#fff}
+.fb-cred-tx span{font-size:.86rem;color:var(--mut)}
+.fb-cred-links{display:flex;flex-wrap:wrap;gap:8px}
+.fb-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 15px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.04);border:1px solid rgba(240,40,58,.36);
+  font:600 .82rem var(--body);color:#fff;
+  transition:background-color .2s,border-color .2s,transform .18s;
+}
+.fb-pill:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-1px)}
+.fb-pill svg{width:15px;height:15px;flex:none;color:var(--red-hi)}
+.fb-pill:hover svg{color:#fff}
+
 /* ==================== SECTION 03: HORARIOS ==================== */
 .wk{
   position:relative;
@@ -2019,6 +2097,41 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
         </div>
       </div>
     </div>
+
+    <div class="fb-reels-head">
+      <h3>Entrenamiento <em>en acción.</em></h3>
+      <span class="mono mut">Manoplas · Técnica · Ritmo real</span>
+    </div>
+    <div class="fb-reels" id="fbreels">
+      <article class="fb-reel">
+        <video src="videos/fb-boxing-1.mp4#t=0.5" controls playsinline preload="metadata" aria-label="Entrenamiento FB Boxing: técnica y velocidad con manoplas"></video>
+        <div class="fb-reel-cap"><b>Velocidad y precisión</b><span>Clip 01</span></div>
+      </article>
+      <article class="fb-reel">
+        <video src="videos/fb-boxing-2.mp4#t=0.5" controls playsinline preload="metadata" aria-label="Entrenamiento FB Boxing: combinaciones y guardia"></video>
+        <div class="fb-reel-cap"><b>Combinaciones y guardia</b><span>Clip 02</span></div>
+      </article>
+      <article class="fb-reel">
+        <video src="videos/fb-boxing-3.mp4#t=0.5" controls playsinline preload="metadata" aria-label="Entrenamiento FB Boxing: potencia y desplazamiento"></video>
+        <div class="fb-reel-cap"><b>Potencia y desplazamiento</b><span>Clip 03</span></div>
+      </article>
+    </div>
+
+    <div class="fb-cred">
+      <div class="fb-cred-tx">
+        <span class="mono" style="color:var(--red-hi)">Trayectoria y formación</span>
+        <b>Federación Deportiva Peruana de Boxeo</b>
+        <span>Entrenamiento junto a la Preselección Mayores y más reels en Facebook.</span>
+      </div>
+      <div class="fb-cred-links">
+        <a class="fb-pill" href="https://www.facebook.com/share/v/19troafnAG/?mibextid=wwXIfr" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          Reel Preselección Mayores ↗
+        </a>
+        <a class="fb-pill" href="https://www.facebook.com/share/v/1KZqo3GuEb/?mibextid=wwXIfr" target="_blank" rel="noopener">Más videos ↗</a>
+        <a class="fb-pill" href="https://www.facebook.com/share/r/1FE7fZ8oa7/?mibextid=wwXIfr" target="_blank" rel="noopener">Ver reel ↗</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2496,6 +2609,10 @@ function fbStatus(){
   box.className='open'+(open?'':' off');box.lastElementChild.textContent=txt||'Consulta el horario';
 }
 fbStatus();setInterval(fbStatus,60000);
+
+// Pausar otros videos de FB Boxing cuando uno se reproduce
+const fbVids=$$('#fbreels video');
+fbVids.forEach(v=>v.addEventListener('play',()=>fbVids.forEach(o=>{if(o!==v&&!o.paused)o.pause()})));
 
 // Edificio: pisos enlazados con el dibujo
 const fl=$$('.sec .fl'),fi=$$('.fl-i');
