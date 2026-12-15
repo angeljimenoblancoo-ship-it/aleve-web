@@ -990,16 +990,15 @@ html:not(.ld) #ld{pointer-events:none}
 .fb-reels-head h3 em{font-style:normal;color:var(--red-hi)}
 .fb-reels{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,390px));
-  justify-content:center;
-  gap:20px;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
   margin-top:18px;
 }
-@media(max-width:740px){
+@media(max-width:860px){
   .fb-reels{
     grid-auto-flow:column;
     grid-template-columns:none;
-    grid-auto-columns:minmax(260px,80vw);
+    grid-auto-columns:minmax(255px,78vw);
     justify-content:start;
     overflow-x:auto;
     scroll-snap-type:x mandatory;
@@ -2348,12 +2347,16 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
     </div>
     <div class="fb-reels" id="fbreels">
       <article class="fb-reel">
-        <video src="videos/fb-accion-1.mp4#t=6" controls playsinline preload="metadata" aria-label="Entrenamiento FB Boxing con José Luis Blanco: manoplas, potencia y técnica"></video>
+        <video src="videos/fb-accion-1.mp4#t=8" data-start="8" controls playsinline preload="metadata" aria-label="Entrenamiento FB Boxing con José Luis Blanco: manoplas, potencia y técnica"></video>
         <div class="fb-reel-cap"><b>Manoplas · Potencia y técnica</b><span>Clip 01 · HD</span></div>
       </article>
       <article class="fb-reel">
-        <video src="videos/fb-accion-2.mp4#t=0.5" controls playsinline preload="metadata" aria-label="Entrenamiento FB Boxing con José Luis Blanco: ritmo, defensa y combinaciones"></video>
+        <video src="videos/fb-accion-2.mp4#t=0.5" data-start="0.5" controls playsinline preload="metadata" aria-label="Entrenamiento FB Boxing con José Luis Blanco: ritmo, defensa y combinaciones"></video>
         <div class="fb-reel-cap"><b>Ritmo, defensa y combinaciones</b><span>Clip 02 · HD</span></div>
+      </article>
+      <article class="fb-reel">
+        <video src="videos/fb-boxing-3.mp4#t=0.5" data-start="0.5" controls playsinline preload="metadata" aria-label="Entrenamiento FB Boxing con José Luis Blanco: velocidad y desplazamiento"></video>
+        <div class="fb-reel-cap"><b>Velocidad y desplazamiento</b><span>Clip 03</span></div>
       </article>
     </div>
 
@@ -2865,9 +2868,20 @@ function fbStatus(){
 }
 fbStatus();setInterval(fbStatus,60000);
 
-// Pausar otros videos de FB Boxing cuando uno se reproduce
+// Pausar otros videos de FB Boxing cuando uno se reproduce y ubicar el frame inicial exacto
 const fbVids=$$('#fbreels video');
-fbVids.forEach(v=>v.addEventListener('play',()=>fbVids.forEach(o=>{if(o!==v&&!o.paused)o.pause()})));
+fbVids.forEach(v=>{
+  const st=+v.dataset.start||0;
+  if(st){
+    let done=false;
+    const jump=()=>{if(done||!v.paused)return;if(v.currentTime<st-0.2){try{v.currentTime=st;done=true}catch(e){}}else done=true};
+    if(v.readyState>=1)jump();
+    v.addEventListener('loadedmetadata',jump,{once:true});
+    v.addEventListener('loadeddata',jump,{once:true});
+    v.addEventListener('play',()=>{if(v.currentTime<st-0.5)try{v.currentTime=st}catch(e){}});
+  }
+  v.addEventListener('play',()=>fbVids.forEach(o=>{if(o!==v&&!o.paused)o.pause()}));
+});
 
 // Edificio: pisos enlazados con el dibujo
 const fl=$$('.sec .fl'),fi=$$('.fl-i');
