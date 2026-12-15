@@ -331,6 +331,42 @@ html:not(.ld) #ld{pointer-events:none}
 #ld.out .ld-ct,#ld.out .ld-top,#ld.out .ld-ft,#ld.out .ld-sl,#ld.out .ld-side{opacity:0}
 @media(prefers-reduced-motion:reduce){#ld{display:none!important}html.ld{overflow:auto}}
 
+/* ==================== ANNOUNCEMENT BAR (INAUGURACIÓN) ==================== */
+.promo-bar{
+  position:relative;
+  z-index:71;
+  background:linear-gradient(90deg,rgba(240,40,58,.22) 0%,rgba(20,7,14,.96) 35%,rgba(20,7,14,.96) 65%,rgba(255,45,149,.2) 100%);
+  border-bottom:1px solid rgba(240,40,58,.38);
+  padding:9px 0;
+  font-size:.84rem;
+}
+.promo-in{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;
+  text-align:center;
+}
+.promo-tag{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:3px 10px;border-radius:var(--r-pill);
+  background:var(--red);color:#fff;
+  font:700 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:0 0 18px rgba(240,40,58,.55);
+}
+.promo-tag i{width:6px;height:6px;border-radius:50%;background:#fff;animation:pu2 1.8s ease-out infinite}
+.promo-in strong{color:#fff;font-weight:700}
+.promo-in span.sep{color:var(--dim)}
+.promo-link{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 12px;border-radius:var(--r-pill);
+  border:1px solid rgba(240,40,58,.55);background:rgba(240,40,58,.14);
+  color:#fff;font:700 .76rem var(--body);
+  transition:background-color .2s,transform .15s;
+}
+.promo-link:hover{background:var(--red);transform:translateY(-1px)}
+@media(max-width:600px){
+  .promo-bar{font-size:.78rem;padding:8px 0}
+  .promo-in .hide-xs{display:none}
+}
+
 /* ==================== HEADER / NAV ==================== */
 .nav{
   position:sticky;
@@ -604,6 +640,15 @@ html:not(.ld) #ld{pointer-events:none}
   flex-shrink:0;
 }
 .side-badge i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.inaug-chip{
+  display:inline-flex;align-items:center;gap:8px;width:fit-content;
+  padding:6px 13px;border-radius:var(--r-pill);
+  background:linear-gradient(90deg,rgba(240,40,58,.24),rgba(240,40,58,.08));
+  border:1px solid rgba(240,40,58,.58);
+  font:700 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;
+  box-shadow:0 0 22px -4px rgba(240,40,58,.55);
+}
+.inaug-chip i{width:7px;height:7px;border-radius:50%;background:var(--red-hi);box-shadow:0 0 10px var(--red);flex:none}
 
 .aleve-emblem{
   width:min(100%,210px);
@@ -989,22 +1034,96 @@ html:not(.ld) #ld{pointer-events:none}
 }
 .fb-reel-cap b{font:700 .9rem var(--body);color:#fff}
 .fb-reel-cap span{font:600 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red-hi);white-space:nowrap}
-.fb-cred{
-  margin-top:20px;
-  padding:18px 22px;
-  border-radius:var(--r-md);
-  background:linear-gradient(120deg,rgba(240,40,58,.12),rgba(14,7,10,.88) 65%);
-  border:1px solid rgba(240,40,58,.32);
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;
+/* Gran Inauguración Banner */
+.inaug-banner{
+  position:relative;
+  overflow:hidden;
+  margin-bottom:32px;
+  padding:clamp(22px,3.4vw,34px);
+  border-radius:var(--r-lg);
+  background:
+    radial-gradient(65% 95% at 88% 20%,rgba(240,40,58,.32),transparent 65%),
+    radial-gradient(45% 80% at 10% 90%,rgba(255,45,149,.14),transparent 60%),
+    linear-gradient(125deg,#1d070e 0%,#11060b 55%,#18060c 100%);
+  border:1px solid rgba(240,40,58,.58);
+  box-shadow:inset 0 1px 28px rgba(240,40,58,.2),0 22px 54px -20px rgba(240,40,58,.48);
+  display:grid;
+  grid-template-columns:1.35fr auto;
+  gap:20px 28px;
+  align-items:center;
 }
-.fb-cred-tx{display:grid;gap:3px}
-.fb-cred-tx b{font:800 1.2rem/1.05 var(--disp);letter-spacing:.03em;text-transform:uppercase;color:#fff}
-.fb-cred-tx span{font-size:.86rem;color:var(--mut)}
-.fb-cred-links{display:flex;flex-wrap:wrap;gap:8px}
+.inaug-banner::before{
+  content:"";position:absolute;top:0;left:8%;right:8%;height:2.5px;border-radius:99px;
+  background:linear-gradient(90deg,transparent,var(--red-hi),var(--pink),transparent);
+  box-shadow:0 0 20px 2px rgba(240,40,58,.75);
+}
+@media(max-width:820px){.inaug-banner{grid-template-columns:1fr}}
+.inaug-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.inaug-live{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:4px 11px;border-radius:var(--r-pill);
+  background:var(--red);color:#fff;
+  font:700 .66rem var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:0 0 18px rgba(240,40,58,.6);
+}
+.inaug-live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:pu2 1.8s ease-out infinite}
+.inaug-banner h3{
+  font-size:clamp(2rem,4.6vw,3.3rem);
+  line-height:.92;color:#fff;margin-bottom:10px;
+}
+.inaug-banner h3 em{font-style:normal;color:var(--red-hi);text-shadow:0 0 24px rgba(240,40,58,.65)}
+.inaug-banner p{color:rgba(248,246,251,.84);font-size:.96rem;max-width:56ch;line-height:1.6}
+.inaug-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+@media(max-width:820px){.inaug-right{align-items:flex-start}}
+.inaug-date{
+  padding:14px 20px;border-radius:var(--r-md);
+  background:rgba(6,4,9,.62);border:1px solid rgba(240,40,58,.45);
+  text-align:center;min-width:190px;
+}
+.inaug-date small{display:block;font:600 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red-hi)}
+.inaug-date b{display:block;font:800 2.1rem/1 var(--disp);color:#fff;margin-top:3px;letter-spacing:.03em}
+@media(max-width:820px){.inaug-date{width:100%}.inaug-right .btn{width:100%}}
+
+/* Coach Spotlight Card */
+.fb-cred{
+  margin-top:24px;
+  padding:clamp(18px,3vw,26px);
+  border-radius:var(--r-lg);
+  background:linear-gradient(125deg,rgba(240,40,58,.14),rgba(14,7,10,.94) 62%);
+  border:1px solid rgba(240,40,58,.38);
+  box-shadow:0 20px 48px -22px rgba(240,40,58,.36);
+  display:grid;
+  grid-template-columns:240px 1fr;
+  gap:22px;
+  align-items:center;
+}
+@media(max-width:740px){.fb-cred{grid-template-columns:1fr}}
+.fb-coach-photo{
+  position:relative;
+  border-radius:var(--r-md);
+  overflow:hidden;
+  border:1px solid rgba(240,40,58,.45);
+  background:#090508;
+  cursor:zoom-in;
+  box-shadow:0 12px 30px -12px rgba(240,40,58,.45);
+}
+.fb-coach-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 20%;transition:transform .45s ease}
+.fb-coach-photo:hover img{transform:scale(1.04)}
+.fb-coach-tag{
+  position:absolute;left:10px;bottom:10px;
+  padding:4px 10px;border-radius:var(--r-pill);
+  background:rgba(6,4,9,.82);border:1px solid rgba(240,40,58,.55);
+  font:700 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;
+}
+.fb-cred-tx{display:grid;gap:8px}
+.fb-cred-tx b{font:800 clamp(1.6rem,3vw,2.15rem)/.98 var(--disp);letter-spacing:.03em;text-transform:uppercase;color:#fff}
+.fb-cred-tx b em{font-style:normal;color:var(--red-hi)}
+.fb-cred-tx p{font-size:.93rem;color:var(--mut);line-height:1.6;max-width:56ch}
+.fb-cred-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .fb-pill{
   display:inline-flex;align-items:center;gap:8px;
   padding:9px 15px;border-radius:var(--r-pill);
-  background:rgba(255,255,255,.04);border:1px solid rgba(240,40,58,.36);
+  background:rgba(255,255,255,.04);border:1px solid rgba(240,40,58,.42);
   font:600 .82rem var(--body);color:#fff;
   transition:background-color .2s,border-color .2s,transform .18s;
 }
@@ -1864,6 +1983,17 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
 
 <div class="pg" aria-hidden="true"></div>
 
+<!-- Franja de Gran Inauguración -->
+<div class="promo-bar fb" role="region" aria-label="Aviso de inauguración">
+  <div class="w promo-in">
+    <span class="promo-tag"><i></i>Gran Inauguración</span>
+    <strong>FB Boxing · Viernes 6:00 p. m.</strong>
+    <span class="sep hide-xs">·</span>
+    <span class="mut hide-xs">Boxeo mixto (hombres y mujeres) · Av. Unión N° 129</span>
+    <a class="promo-link" data-wafb="Hola, quiero confirmar mi asistencia a la inauguración de FB Boxing este viernes a las 6:00 p. m." href="https://wa.me/51953460634">Confirmar cupo →</a>
+  </div>
+</div>
+
 <!-- Navigation -->
 <header class="nav">
   <div class="w nv">
@@ -1979,20 +2109,21 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
       <article class="side rds fb">
         <div class="side-top">
           <img class="fb-emblem" data-src="fblogo" alt="Logo de FB Boxing, Freddy Blanco Boxing">
-          <span class="side-badge"><i></i>Piso 1 · Boxeo</span>
+          <span class="side-badge"><i></i>Piso 1 · Mixto</span>
         </div>
         <div class="side-body">
+          <span class="inaug-chip"><i></i>Inauguración · Viernes 6:00 p. m.</span>
           <div>
-            <div class="mono" style="color:var(--red-hi);margin-bottom:6px">Freddy Blanco Boxing</div>
+            <div class="mono" style="color:var(--red-hi);margin-bottom:6px">José Luis Blanco · Entrenador Nacional</div>
             <h2>FB <span>Boxing</span></h2>
           </div>
           <ul class="bn">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Define tu cuerpo con técnica real de boxeo</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Gana disciplina y confianza desde los 5 años</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>Supera tus límites de lunes a sábado</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Boxeo mixto: hombres y mujeres desde los 5 años</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Técnica real con entrenador de la Selección Nacional</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>Define tu cuerpo, gana disciplina y supera tus límites</li>
           </ul>
           <div class="sbtn">
-            <a class="btn a" data-wafb="Hola, quiero información de FB Boxing" href="https://wa.me/51953460634">Escribir a FB Boxing <i>→</i></a>
+            <a class="btn a" data-wafb="Hola, quiero información e inscribirme a la inauguración de FB Boxing este viernes a las 6:00 p. m." href="https://wa.me/51953460634">Reservar para inauguración <i>→</i></a>
             <a class="btn" href="#boxeo">Conocer más</a>
           </div>
         </div>
@@ -2074,9 +2205,28 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
 <section id="boxeo" class="fbsec fb">
   <div class="w">
     <div class="sec-head">
-      <div class="k"><b>02</b><span class="mono">FB Boxing / Freddy Blanco Boxing</span></div>
-      <h2>Boxeo para <em>todas las edades.</em></h2>
+      <div class="k"><b>02</b><span class="mono">FB Boxing · Boxeo Mixto</span></div>
+      <h2>Boxeo mixto para <em>todas las edades.</em></h2>
     </div>
+
+    <div class="inaug-banner">
+      <div>
+        <div class="inaug-meta">
+          <span class="inaug-live"><i></i>Gran Inauguración</span>
+          <span class="mono mut">Piso 1 · Av. Unión N° 129, Pueblo Nuevo</span>
+        </div>
+        <h3>Inauguramos este <em>viernes a las 6:00 p. m.</em></h3>
+        <p>Se encienden las luces y suena la campana oficial de <strong>FB Boxing</strong>. Ven a vivir la inauguración de nuestro espacio de <strong>boxeo mixto</strong> (hombres, mujeres y niños desde los 5 años), conoce al entrenador nacional <strong>José Luis Blanco</strong> y separa tu matrícula desde el primer día.</p>
+      </div>
+      <div class="inaug-right">
+        <div class="inaug-date">
+          <small>Viernes · Apertura oficial</small>
+          <b>6:00 P. M.</b>
+        </div>
+        <a class="btn a" data-wafb="Hola, quiero asistir a la gran inauguración de FB Boxing este viernes a las 6:00 p. m." href="https://wa.me/51953460634">Confirmar asistencia <i>→</i></a>
+      </div>
+    </div>
+
     <div class="g fbg">
       <div class="a">
         <div class="fb-stage">
@@ -2084,51 +2234,55 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
         </div>
       </div>
       <div class="b">
-        <p class="lead">FB significa Freddy Blanco. Entrena boxeo formativo y acondicionamiento físico desde los 5 años: técnica, potencia, disciplina y carácter en cada round.</p>
+        <p class="lead"><strong>Boxeo 100 % mixto</strong> para hombres y mujeres desde los 5 años, dirigido por el dueño y coach <strong>José Luis Blanco</strong>. Técnica federada, acondicionamiento físico intenso, disciplina y carácter en cada round.</p>
         <div class="nums">
-          <div><b>5+ años</b><span>Niños, jóvenes y adultos</span></div>
+          <div><b>Mixto · 5+</b><span>Hombres, mujeres y niños</span></div>
           <div><b>12 clases</b><span>Incluidas al mes</span></div>
           <div><b>S/ 120</b><span>Plan mensual</span></div>
           <div><b>L a S</b><span>6:00 a. m. a 10:00 p. m.</span></div>
         </div>
         <div class="sbtn">
-          <a class="btn a" data-wafb="Hola, quiero información de FB Boxing" href="https://wa.me/51953460634">Escribir a FB Boxing <i>→</i></a>
+          <a class="btn a" data-wafb="Hola, quiero información de FB Boxing (boxeo mixto)" href="https://wa.me/51953460634">Escribir a FB Boxing <i>→</i></a>
           <span class="open off" id="fbopen"><span class="dot"></span><span>Consultando</span></span>
         </div>
       </div>
     </div>
 
+    <div class="fb-cred">
+      <div class="fb-coach-photo" id="fbcoach">
+        <img src="fotos/coach-fb.jpg" alt="José Luis Blanco, Entrenador Nacional de la Federación Deportiva Peruana de Boxeo">
+        <span class="fb-coach-tag">Entrenador Nacional · FDPB</span>
+      </div>
+      <div class="fb-cred-tx">
+        <span class="mono" style="color:var(--red-hi)">Coach y director de FB Boxing</span>
+        <b>José Luis <em>Blanco</em></b>
+        <p>Entrenador Nacional de la <strong>Federación Deportiva Peruana de Boxeo</strong> (Preselección Mayores). Ahora dirige en Pueblo Nuevo, Chincha, entrenamientos de <strong>boxeo mixto</strong> para todos los niveles: desde tu primer jab hasta preparación competitiva.</p>
+        <div class="fb-cred-links">
+          <a class="fb-pill" href="https://www.facebook.com/share/v/19troafnAG/?mibextid=wwXIfr" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            Ver reel FDPB en Facebook ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
     <div class="fb-reels-head">
-      <h3>Entrenamiento <em>en acción.</em></h3>
+      <h3>José Luis Blanco <em>en acción.</em></h3>
       <span class="mono mut">Manoplas · Técnica · Ritmo real</span>
     </div>
     <div class="fb-reels" id="fbreels">
       <article class="fb-reel">
-        <video src="videos/fb-boxing-1.mp4#t=0.5" controls playsinline preload="metadata" aria-label="Entrenamiento FB Boxing: técnica y velocidad con manoplas"></video>
+        <video src="videos/fb-boxing-1.mp4#t=0.5" controls playsinline preload="metadata" aria-label="Entrenamiento FB Boxing con José Luis Blanco: técnica y velocidad"></video>
         <div class="fb-reel-cap"><b>Velocidad y precisión</b><span>Clip 01</span></div>
       </article>
       <article class="fb-reel">
-        <video src="videos/fb-boxing-2.mp4#t=0.5" controls playsinline preload="metadata" aria-label="Entrenamiento FB Boxing: combinaciones y guardia"></video>
+        <video src="videos/fb-boxing-2.mp4#t=2" controls playsinline preload="metadata" aria-label="Entrenamiento FB Boxing con José Luis Blanco: combinaciones y guardia"></video>
         <div class="fb-reel-cap"><b>Combinaciones y guardia</b><span>Clip 02</span></div>
       </article>
       <article class="fb-reel">
-        <video src="videos/fb-boxing-3.mp4#t=0.5" controls playsinline preload="metadata" aria-label="Entrenamiento FB Boxing: potencia y desplazamiento"></video>
+        <video src="videos/fb-boxing-3.mp4#t=0.5" controls playsinline preload="metadata" aria-label="Entrenamiento FB Boxing con José Luis Blanco: potencia y desplazamiento"></video>
         <div class="fb-reel-cap"><b>Potencia y desplazamiento</b><span>Clip 03</span></div>
       </article>
-    </div>
-
-    <div class="fb-cred">
-      <div class="fb-cred-tx">
-        <span class="mono" style="color:var(--red-hi)">Trayectoria y formación</span>
-        <b>Federación Deportiva Peruana de Boxeo</b>
-        <span>Sesión de entrenamiento junto a la Preselección Mayores.</span>
-      </div>
-      <div class="fb-cred-links">
-        <a class="fb-pill" href="https://www.facebook.com/share/v/19troafnAG/?mibextid=wwXIfr" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
-          Ver reel en Facebook ↗
-        </a>
-      </div>
     </div>
   </div>
 </section>
@@ -2147,9 +2301,9 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
 
     <div class="fbh fb">
       <div>
-        <span class="mono">FB Boxing · Piso 1</span>
+        <span class="mono">FB Boxing · Boxeo Mixto · Piso 1</span>
         <b>Lunes a sábado · 6:00 a. m. a 10:00 p. m.</b>
-        <p>Horario amplio y flexible para que entrenes cuando mejor te quede. Desde los 5 años.</p>
+        <p>Boxeo mixto (hombres y mujeres) desde los 5 años. Gran inauguración este viernes a las 6:00 p. m.</p>
       </div>
       <a class="btn a s" data-wafb="Hola, quiero información de FB Boxing" href="https://wa.me/51953460634">Consultar horario <i>→</i></a>
     </div>
@@ -2214,13 +2368,13 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
       </li>
     </ul>
 
-    <div class="psub prd"><span class="pill-dot" aria-hidden="true"></span><b>FB Boxing</b><span class="mono mut">Boxeo · Desde los 5 años · Piso 1</span></div>
+    <div class="psub prd"><span class="pill-dot" aria-hidden="true"></span><b>FB Boxing</b><span class="mono mut">Boxeo mixto · Desde los 5 años · Piso 1</span></div>
     <ul class="mn fb" id="plistfb">
       <li>
         <div class="nm">
-          <span class="mono" style="color:var(--red-hi)">Freddy Blanco Boxing</span>
+          <span class="mono" style="color:var(--red-hi)">Boxeo Mixto · José Luis Blanco</span>
           <h3>FB Boxing mensual</h3>
-          <p>12 clases al mes en horario flexible de lunes a sábado (6:00 a. m. a 10:00 p. m.). Apto desde los 5 años.</p>
+          <p>12 clases al mes en horario flexible de lunes a sábado (6:00 a. m. a 10:00 p. m.). Mixto para hombres y mujeres desde los 5 años.</p>
         </div>
         <div class="price-row">
           <span class="pr">S/ 120</span>
@@ -2314,9 +2468,9 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
             <a class="btn a s" href="#horarios">Ver horarios <i>→</i></a>
           </div>
           <div class="fl-i op" data-f="1">
-            <div class="fl-i-top"><span class="st">Abierto</span><span class="floor-tag">Primer piso</span></div>
-            <h3>Piso 1 · FB Boxing</h3>
-            <p>Entrenamiento de boxeo de lunes a sábado, de 6:00 a. m. a 10:00 p. m., abierto a alumnos desde los 5 años.</p>
+            <div class="fl-i-top"><span class="st">Inaugura Vie 6 p. m.</span><span class="floor-tag">Primer piso</span></div>
+            <h3>Piso 1 · FB Boxing (Mixto)</h3>
+            <p>Entrenamiento de boxeo mixto para hombres y mujeres de lunes a sábado, de 6:00 a. m. a 10:00 p. m., dirigido por José Luis Blanco.</p>
             <a class="btn a s" data-wafb="Hola, quiero información de FB Boxing" href="https://wa.me/51953460634">Escribir a FB Boxing <i>→</i></a>
           </div>
         </div>
@@ -2381,7 +2535,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
     </div>
     <div class="faq-list">
       <details><summary>¿Necesito experiencia previa?</summary><p>No. En ALÉVÉ te ayudamos a ajustar la bici desde cero y tú regulas la intensidad. En FB Boxing todos los niveles son bienvenidos y se enseña la técnica paso a paso.</p></details>
-      <details><summary>¿Desde qué edad se puede entrenar boxeo?</summary><p>FB Boxing recibe alumnos a partir de los 5 años, con entrenamientos adaptados a cada edad y objetivo.</p></details>
+      <details><summary>¿El boxeo es mixto y desde qué edad se puede entrenar?</summary><p>Sí, FB Boxing es 100 % mixto (hombres y mujeres) y recibe alumnos a partir de los 5 años, con entrenamientos adaptados a cada nivel por el entrenador nacional José Luis Blanco.</p></details>
       <details><summary>¿Cuánto cuesta el plan de FB Boxing?</summary><p>El plan mensual cuesta S/ 120 e incluye 12 clases al mes.</p></details>
       <details><summary>¿En qué horario atiende FB Boxing?</summary><p>De lunes a sábado, en horario corrido de 6:00 a. m. a 10:00 p. m.</p></details>
       <details><summary>¿Qué debo llevar a mi primera clase de cycling?</summary><p>Ropa deportiva cómoda, una toalla pequeña y agua para hidratarte. Consúltanos sobre el calzado recomendado al reservar.</p></details>
@@ -2676,6 +2830,7 @@ Promise.all(names.map(loadFoto)).then(ims=>{
     addLb('fachada',SRC.fachada,CAP.fachada);
   }
   if(got.fblogo){addLb('fblogo',SRC.fblogo,CAP.fblogo);$('#fbbig').addEventListener('click',()=>openLb('fblogo'))}
+  if($('#fbcoach')){addLb('coachfb','fotos/coach-fb.jpg','José Luis Blanco · Entrenador Nacional (FDPB)');$('#fbcoach').addEventListener('click',()=>openLb('coachfb'))}
   SL=salaN.filter(n=>got[n]);
   if(SL.length){
     SL.forEach((n,i)=>{
