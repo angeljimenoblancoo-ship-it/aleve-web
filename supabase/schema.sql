@@ -11,7 +11,7 @@ create table plans(
   price numeric(8,2) not null check (price >= 0),
   days int not null check (days > 0),
   description text,
-  discipline text not null default 'cycling' check (discipline in ('cycling','boxeo')),
+  discipline text not null default 'cycling' check (discipline in ('cycling','boxeo','combo')),
   active boolean not null default true,
   featured boolean not null default false
 );
@@ -149,12 +149,16 @@ revoke all on function is_staff(), is_owner() from public, anon;
 grant execute on function is_staff(), is_owner() to authenticated;
 
 -- Planes iniciales (el dueño puede cambiar precios desde el panel)
-insert into plans(name, price, days, description, featured) values
-  ('Clase individual', 10, 1, '1 clase. Reserva tu bici y entrena a tu ritmo.', false),
-  ('Starter', 69, 30, '7 clases. Ideal para iniciar tu rutina.', false),
-  ('Power', 109, 30, '12 clases. Más clases y más energía.', false),
-  ('Pro', 179, 30, '20 clases. Constancia y resultados visibles.', true),
-  ('Elite', 329, 60, '40 clases. Máxima evolución sin límites.', false);
+insert into plans(name, price, days, description, discipline, featured) values
+  ('1 Clase',      10,  1,  '1 clase. Reserva tu bici y entrena con energía a tu ritmo.',                     'cycling', false),
+  ('7 Clases',     60,  30, '7 clases. Ideal para iniciar tu rutina, quemar calorías y mejorar resistencia.', 'cycling', false),
+  ('12 Clases',    110, 30, '12 clases. Constancia semana a semana para tonificar tu cuerpo.',                'cycling', true),
+  ('24 Clases',    224, 60, '24 clases. Máxima constancia y resultados visibles.',                            'cycling', false),
+  ('Clase suelta', 12,  1,  '1 sesión de boxeo mixto. Pon tus límites a prueba.',                             'boxeo',   false),
+  ('Mes completo', 120, 30, '12 clases al mes (L a S, 6:00 a. m. a 10:00 p. m.). Mixto desde los 5 años.',   'boxeo',   true),
+  ('Pack Starter', 30,  15, '3 clases combinadas (1 Ciclo + 2 Box). Entrena más, por menos.',                 'combo',   false),
+  ('Pack Power',   50,  30, '5 clases combinadas (3 Ciclo + 2 Box). Cardio intenso y potencia de ring.',      'combo',   false),
+  ('Pack Elite',   95,  30, '10 clases combinadas (5 Ciclo + 5 Box). Dos disciplinas, una sola pasión.',      'combo',   true);
 
 -- Horarios de clases (los editan dueño y recepción desde el panel; la web los lee)
 create table schedule(
@@ -173,10 +177,14 @@ create policy schedule_staff_ins on schedule for insert to authenticated with ch
 create policy schedule_staff_upd on schedule for update to authenticated using (is_staff()) with check (is_staff());
 create policy schedule_staff_del on schedule for delete to authenticated using (is_staff());
 insert into schedule(dow, at, kind, coach)
-select d, t::time, 'cycling', 'Ale Mendoza' from generate_series(1,5) d, unnest(array['07:00','09:00','18:30','20:30']) t;
-insert into schedule(dow, at, kind, coach) values (6,'07:00','cycling','Ale Mendoza'),(6,'09:00','cycling','Ale Mendoza');
+select d, '08:30'::time, 'cycling', 'Ale Mendoza' from generate_series(2,5) d;
+insert into schedule(dow, at, kind, coach)
+select d, '18:30'::time, 'cycling', 'Ale Mendoza' from generate_series(1,5) d;
+insert into schedule(dow, at, kind, coach)
+select d, '20:00'::time, 'cycling', 'Geanina' from generate_series(1,5) d;
+insert into schedule(dow, at, kind, coach) values (6,'09:00'::time,'cycling','Ale Mendoza');
 
-insert into plans(name, price, days, description, discipline) values ('FB Boxing mensual', 120, 30, '12 clases al mes. Desde los 5 años.', 'boxeo');
+-- (Planes de FB Boxing y combinados incluidos arriba)
 
 -- 3) Noticias (imágenes y videos que se muestran en la web)
 create table if not exists news(
