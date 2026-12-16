@@ -850,6 +850,12 @@ label{display:grid;gap:6px;color:var(--mut);font:500 .8rem var(--body)}
           <h3><span class="pill-dot red"></span>FB Boxing · Boxeo</h3>
         </div>
         <div id="plBx"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3><span class="pill-dot" style="background:linear-gradient(135deg,var(--pink),var(--red))"></span>ALÉVÉ &amp; FB · Combinados</h3>
+        </div>
+        <div id="plCo"></div>
         <p class="m" id="pm"></p>
       </div>
     </section>
@@ -918,11 +924,10 @@ let seq=100;const uid=()=>'demo-'+(++seq);
 const iso=(daysAgo,h,m)=>new Date(`${addDays(LIMA(),-daysAgo)}T${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:00-05:00`).toISOString();
 const T0=LIMA();
 const D={staff:[],plans:[
- {id:1,name:'Clase individual',price:10,days:1,description:'1 clase. Reserva tu bici y entrena a tu ritmo.',active:true,featured:false},
- {id:2,name:'Starter',price:69,days:30,description:'7 clases. Ideal para iniciar tu rutina.',active:true,featured:false},
- {id:3,name:'Power',price:109,days:30,description:'12 clases. Más clases y más energía.',active:true,featured:false},
- {id:4,name:'Pro',price:179,days:30,description:'20 clases. Constancia y resultados visibles.',active:true,featured:true},
- {id:5,name:'Elite',price:329,days:60,description:'40 clases. Máxima evolución sin límites.',active:true,featured:false}],
+ {id:1,name:'1 Clase',price:10,days:1,description:'1 clase. Reserva tu bici y entrena con energía a tu ritmo.',active:true,featured:false,discipline:'cycling'},
+ {id:2,name:'7 Clases',price:60,days:30,description:'7 clases. Ideal para iniciar tu rutina, quemar calorías y mejorar resistencia.',active:true,featured:false,discipline:'cycling'},
+ {id:3,name:'12 Clases',price:110,days:30,description:'12 clases. Constancia semana a semana para tonificar tu cuerpo.',active:true,featured:true,discipline:'cycling'},
+ {id:4,name:'24 Clases',price:224,days:60,description:'24 clases. Máxima constancia y resultados visibles.',active:true,featured:false,discipline:'cycling'}],
  members:[],memberships:[],payments:[],cash_movements:[],checkins:[],schedule:[]};
 [['70000001','Lucía Ramos Quispe','987 000 101',12,4],['70000002','Diego Paredes Huamán','987 000 102',3,3],['70000003','Camila Torres Vega','987 000 103',20,4],['70000004','Andrés Cabrera Salas','987 000 104',27,4],['70000005','Valeria Mendoza Ruiz','987 000 105',6,3],['70000006','Jorge Flores Atao','987 000 106',-5,2],['70000007','Daniela Rojas Cueto','987 000 107',-20,3],['70000008','Marco Vásquez León','987 000 108',null,0]].forEach(([dni,n,ph,end,pl],i)=>{
   const id='m'+(i+1);D.members.push({id,dni,full_name:n,phone:ph,created_at:iso(40,9,0)});
@@ -932,8 +937,13 @@ const D={staff:[],plans:[
 D.cash_movements.push({id:'x1',kind:'ingreso',concept:'Venta de agua',amount:5,method:'efectivo',at:iso(0,8,0)},{id:'x2',kind:'gasto',concept:'Compra de toallas',amount:30,method:'yape',at:iso(0,9,0)});
 const WK={1:'18:30c,20:00c|Geanina',2:'08:30c,18:30c,20:00c|Geanina',3:'08:30c,18:30c,20:00c|Geanina',4:'08:30c,18:30c,20:00c|Geanina',5:'08:30c,18:30c,20:00c|Geanina',6:'09:00c'};
 let sid=0;Object.keys(WK).forEach(d=>WK[d].split(',').forEach(s=>{const[slot,who]=s.split('|');D.schedule.push({id:++sid,dow:+d,at:slot.slice(0,5)+':00',kind:slot.endsWith('c')?'cycling':'boxeo',coach:who||(slot.endsWith('c')?'Ale Mendoza':null),active:true})}));
-D.plans.forEach(p=>p.discipline='cycling');
-D.plans.push({id:6,name:'FB Boxing mensual',price:120,days:30,description:'12 clases al mes. Desde los 5 años.',active:true,featured:false,discipline:'boxeo'});
+D.plans.push(
+  {id:5,name:'Clase suelta',price:12,days:1,description:'1 sesión de boxeo mixto. Pon tus límites a prueba.',active:true,featured:false,discipline:'boxeo'},
+  {id:6,name:'Mes completo',price:120,days:30,description:'12 clases al mes (L a S, 6:00 a. m. a 10:00 p. m.). Mixto desde los 5 años.',active:true,featured:true,discipline:'boxeo'},
+  {id:7,name:'Pack Starter',price:30,days:15,description:'3 clases combinadas (1 Ciclo + 2 Box). Entrena más, por menos.',active:true,featured:false,discipline:'combo'},
+  {id:8,name:'Pack Power',price:50,days:30,description:'5 clases combinadas (3 Ciclo + 2 Box). Cardio intenso y potencia de ring.',active:true,featured:false,discipline:'combo'},
+  {id:9,name:'Pack Elite',price:95,days:30,description:'10 clases combinadas (5 Ciclo + 5 Box). Dos disciplinas, una sola pasión.',active:true,featured:true,discipline:'combo'}
+);
 const pic=c=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="${c}"/><text x="200" y="220" font-size="64" text-anchor="middle" fill="#fff" font-family="Arial Black">ALÉVÉ</text></svg>`);
 D.news=[{id:2,title:'Clase especial de aniversario',body:'Este sábado, ride con música en vivo.',image_url:pic('#ff2d95'),video_url:null,published:true,created_at:iso(3,12,0)},{id:1,title:'FB Boxing abre de lunes a sábado',body:'De 6:00 a. m. a 10:00 p. m., desde los 5 años.',image_url:pic('#f0283a'),video_url:'https://youtu.be/dQw4w9WgXcQ',published:true,created_at:iso(9,12,0)}];
 const FILES={};
@@ -1294,11 +1304,13 @@ $('#na').addEventListener('click',async()=>{
 // ==================== 3. COBRAR ====================
 function prep(){
   const activePlans=plans.filter(p=>p.active);
-  const cy=activePlans.filter(p=>p.discipline!=='boxeo');
+  const cy=activePlans.filter(p=>p.discipline!=='boxeo'&&p.discipline!=='combo');
   const bx=activePlans.filter(p=>p.discipline==='boxeo');
+  const co=activePlans.filter(p=>p.discipline==='combo');
   const opt=p=>`<option value="${p.id}">${esc(p.name)} · ${money(p.price)} (${p.days}d)</option>`;
   $('#cp').innerHTML=(cy.length?`<optgroup label="ALÉVÉ Indoor Cycling">${cy.map(opt).join('')}</optgroup>`:'')+
-    (bx.length?`<optgroup label="FB Boxing">${bx.map(opt).join('')}</optgroup>`:'');
+    (bx.length?`<optgroup label="FB Boxing">${bx.map(opt).join('')}</optgroup>`:'')+
+    (co.length?`<optgroup label="ALÉVÉ & FB · Combinados">${co.map(opt).join('')}</optgroup>`:'');
   $('#cr').textContent='';
 }
 $('#pmPills').addEventListener('click',e=>{
@@ -1412,10 +1424,12 @@ function planRowHtml(p){
   </div>`;
 }
 function planList(){
-  const cy=plans.filter(p=>p.discipline!=='boxeo');
+  const cy=plans.filter(p=>p.discipline!=='boxeo'&&p.discipline!=='combo');
   const bx=plans.filter(p=>p.discipline==='boxeo');
+  const co=plans.filter(p=>p.discipline==='combo');
   $('#plCy').innerHTML=cy.map(planRowHtml).join('')||'<span class="empty">Sin planes de ALÉVÉ.</span>';
   $('#plBx').innerHTML=bx.map(planRowHtml).join('')||'<span class="empty">Sin planes de FB Boxing.</span>';
+  if($('#plCo'))$('#plCo').innerHTML=co.map(planRowHtml).join('')||'<span class="empty">Sin paquetes combinados.</span>';
 }
 $('#v-planes').addEventListener('click',async e=>{
   const b=e.target.closest('[data-s]');if(!b)return;

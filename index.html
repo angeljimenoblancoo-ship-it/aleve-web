@@ -1035,6 +1035,13 @@ html:not(.ld) #ld{pointer-events:none}
 }
 .fb-reel-cap b{font:700 .9rem var(--body);color:#fff}
 .fb-reel-cap span{font:600 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red-hi);white-space:nowrap}
+/* Galería de videos ALÉVÉ (variante neón fucsia) */
+.fb-reels-head.is-aleve{border-top-color:rgba(255,45,149,.22)}
+.fb-reels-head.is-aleve h3 em{color:var(--pink-hi)}
+.fb-reels.is-aleve .fb-reel{border-color:rgba(255,45,149,.32);box-shadow:0 18px 42px -18px rgba(255,45,149,.32)}
+.fb-reels.is-aleve .fb-reel:hover{border-color:rgba(255,45,149,.68);box-shadow:0 22px 48px -16px rgba(255,45,149,.48)}
+.fb-reels.is-aleve .fb-reel-cap{background:linear-gradient(180deg,rgba(255,45,149,.1),rgba(14,7,14,.96));border-top-color:rgba(255,45,149,.2)}
+.fb-reels.is-aleve .fb-reel-cap span{color:var(--pink-hi)}
 /* Gran Inauguración Banner */
 .inaug-banner{
   position:relative;
@@ -1336,9 +1343,9 @@ html:not(.ld) #ld{pointer-events:none}
 .psub .pill-dot{width:10px;height:10px;border-radius:50%}
 .psub.ppk .pill-dot{background:var(--pink);box-shadow:0 0 12px var(--pink)}
 .psub.prd .pill-dot{background:var(--red);box-shadow:0 0 12px var(--red)}
+.psub.pco .pill-dot{background:linear-gradient(135deg,var(--pink),var(--red));box-shadow:0 0 12px var(--pink)}
 .psub b{font:800 1.85rem/1 var(--disp);letter-spacing:.04em;text-transform:uppercase}
-.psub.ppk b{color:#fff}
-.psub.prd b{color:#fff}
+.psub.ppk b,.psub.prd b,.psub.pco b{color:#fff}
 
 .mn{
   list-style:none;
@@ -1429,27 +1436,80 @@ html:not(.ld) #ld{pointer-events:none}
   .mn:not(.fb) li:first-child:nth-last-child(5) .btn{width:100%}
 }
 
-/* FB Boxing plan spotlight */
-.mn.fb{grid-template-columns:1fr}
+/* FB Boxing plans (2 tarjetas lado a lado) */
+.mn.fb{grid-template-columns:repeat(2,1fr)}
 .mn.fb li{
-  flex-direction:row;
-  align-items:center;
-  gap:24px;
-  padding:28px 30px;
-  background:linear-gradient(125deg,rgba(240,40,58,.16) 0%,var(--surface2) 55%,var(--surface) 100%);
-  border-color:rgba(240,40,58,.45);
-  box-shadow:0 22px 52px -24px rgba(240,40,58,.36);
+  padding:26px 26px 24px;
+  background:linear-gradient(155deg,rgba(240,40,58,.12) 0%,var(--surface2) 55%,var(--surface) 100%);
+  border-color:rgba(240,40,58,.38);
+  box-shadow:0 20px 48px -24px rgba(240,40,58,.32);
 }
-.mn.fb li:hover{border-color:rgba(240,40,58,.75);box-shadow:0 26px 56px -20px rgba(240,40,58,.45)}
-.mn.fb .nm{flex:1}
-.mn.fb .price-row{border-top:0;padding-top:0;gap:20px;align-items:center}
-.mn.fb .pr{color:var(--red-hi);font-size:clamp(2.4rem,4vw,3.2rem)}
-.mn.fb li .btn{width:auto;min-width:170px}
-@media(max-width:740px){
-  .mn.fb li{flex-direction:column;align-items:stretch;padding:24px}
-  .mn.fb .price-row{border-top:1px solid var(--line);padding-top:16px;flex-wrap:wrap}
-  .mn.fb li .btn{width:100%}
+.mn.fb li.rec{
+  background:linear-gradient(155deg,rgba(240,40,58,.22) 0%,var(--surface2) 52%,var(--surface) 100%);
+  border-color:rgba(240,40,58,.68);
+  box-shadow:0 24px 56px -22px rgba(240,40,58,.46);
 }
+.mn.fb li:hover{border-color:rgba(240,40,58,.8);box-shadow:0 26px 56px -20px rgba(240,40,58,.48)}
+.mn.fb .rec-badge{background:var(--red);color:#fff}
+.mn.fb .pr{color:var(--red-hi)}
+@media(max-width:740px){.mn.fb{grid-template-columns:1fr}}
+
+/* Paquetes combinados ALÉVÉ & FB */
+.mn.combo{grid-template-columns:repeat(3,1fr)}
+.mn.combo li{
+  background:linear-gradient(155deg,rgba(255,45,149,.11) 0%,rgba(240,40,58,.11) 48%,var(--surface) 100%);
+  border-color:rgba(255,77,118,.38);
+  box-shadow:0 20px 48px -24px rgba(255,45,149,.28);
+}
+.mn.combo li.rec{
+  background:linear-gradient(155deg,rgba(255,45,149,.22) 0%,rgba(240,40,58,.2) 50%,var(--surface) 100%);
+  border-color:rgba(255,45,149,.7);
+  box-shadow:0 26px 58px -22px rgba(255,45,149,.44);
+}
+.mn.combo li:hover{border-color:rgba(255,45,149,.78);box-shadow:0 26px 56px -20px rgba(240,40,58,.42)}
+.mn.combo .rec-badge{background:linear-gradient(90deg,var(--pink),var(--red));color:#fff}
+.mn.combo li.rec .pr{color:var(--pink-hi)}
+@media(max-width:860px){.mn.combo{grid-template-columns:1fr}}
+
+/* Flyers oficiales de paquetes */
+.flyer-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;
+  margin-top:40px;padding-top:26px;border-top:1px solid var(--line);
+}
+.flyer-head h3{font-size:clamp(1.5rem,2.6vw,2rem);color:#fff}
+.flyer-head h3 em{font-style:normal;color:var(--pink-hi)}
+.flyer-gal{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-top:18px;
+}
+@media(max-width:820px){.flyer-gal{grid-template-columns:1fr}}
+.flyer-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  padding:0;
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  background:#09060d;
+  border:1px solid var(--line);
+  cursor:pointer;
+  text-align:left;
+  transition:transform .26s ease,border-color .26s ease,box-shadow .26s ease;
+}
+.flyer-card:hover{transform:translateY(-4px);border-color:rgba(255,45,149,.62);box-shadow:0 22px 48px -18px rgba(255,45,149,.42)}
+.flyer-card.is-fb:hover{border-color:rgba(240,40,58,.72);box-shadow:0 22px 48px -18px rgba(240,40,58,.46)}
+.flyer-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#060409}
+.flyer-cap{
+  padding:13px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(10,6,14,.96));
+  border-top:1px solid var(--line);
+}
+.flyer-cap b{font:700 .9rem var(--body);color:#fff}
+.flyer-cap span{font:600 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--pink-hi);white-space:nowrap}
+.flyer-card.is-fb .flyer-cap span{color:var(--red-hi)}
 
 /* ==================== SECTION 05: NOTICIAS ==================== */
 .news{
@@ -1932,6 +1992,10 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
     border-color:rgba(240,40,58,.52);
     box-shadow:0 12px 32px -12px rgba(240,40,58,.45);
   }
+  .fb-reels.is-aleve .fb-reel{
+    border-color:rgba(255,45,149,.52);
+    box-shadow:0 12px 32px -12px rgba(255,45,149,.45);
+  }
   .nums div{
     border-color:rgba(240,40,58,.36);
     background:rgba(240,40,58,.06);
@@ -2261,6 +2325,25 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
         </div>
       </div>
     </div>
+
+    <div class="fb-reels-head is-aleve">
+      <h3>ALÉVÉ <em>en acción.</em></h3>
+      <span class="mono mut">Luces neón · Música · Energía real</span>
+    </div>
+    <div class="fb-reels is-aleve" id="alevereels">
+      <article class="fb-reel">
+        <video src="videos/aleve-accion-1.mp4" poster="fotos/aleve-reel-1.jpg" controls playsinline preload="metadata" aria-label="Estudio ALÉVÉ Indoor Cycling: letrero luminoso, luces neón y bicicletas"></video>
+        <div class="fb-reel-cap"><b>El estudio · Luces y ambiente</b><span>Clip 01 · HD</span></div>
+      </article>
+      <article class="fb-reel">
+        <video src="videos/aleve-accion-2.mp4" poster="fotos/aleve-reel-2.jpg" controls playsinline preload="metadata" aria-label="Clase en vivo en ALÉVÉ Indoor Cycling: ritmo en grupo y coach en tarima"></video>
+        <div class="fb-reel-cap"><b>Ritmo en grupo · Energía real</b><span>Clip 02 · HD</span></div>
+      </article>
+      <article class="fb-reel">
+        <video src="videos/aleve-accion-3.mp4" poster="fotos/aleve-reel-3.jpg" controls playsinline preload="metadata" aria-label="Sesión neón en ALÉVÉ Indoor Cycling: luces UV, bola disco y sala llena"></video>
+        <div class="fb-reel-cap"><b>Noche neón · Sala llena</b><span>Clip 03 · HD</span></div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -2425,69 +2508,118 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
       <p class="lead">Empieza con una clase de prueba o asegura tu mes completo. Sin complicaciones.</p>
     </div>
 
-    <div class="psub ppk"><span class="pill-dot" aria-hidden="true"></span><b>ALÉVÉ</b><span class="mono mut">Indoor cycling · Clase individual y membresías</span></div>
+    <div class="psub ppk"><span class="pill-dot" aria-hidden="true"></span><b>ALÉVÉ</b><span class="mono mut">Indoor cycling · Paquetes oficiales</span></div>
     <ul class="mn" id="plist">
       <li>
         <div class="nm">
           <span class="mono" style="color:var(--pink-hi)">Clase de prueba · 1 sesión</span>
-          <h3>Clase individual</h3>
-          <p>Reserva tu bici, vive una clase completa y entrena a tu ritmo.</p>
+          <h3>1 Clase</h3>
+          <p>Reserva tu bici, vive una clase completa y entrena con energía a tu ritmo.</p>
         </div>
         <div class="price-row"><span class="pr">S/ 10</span><span class="mono mut">1 clase</span></div>
-        <a class="btn a s" data-wa="Hola, quiero reservar una clase individual en Alevé (S/ 10)" href="https://wa.me/51953460634">Reservar bici <i>→</i></a>
+        <a class="btn a s" data-wa="Hola, quiero reservar 1 clase en ALÉVÉ (S/ 10)" href="https://wa.me/51953460634">Reservar clase <i>→</i></a>
       </li>
       <li>
         <div class="nm">
-          <span class="mono" style="color:var(--pink-hi)">Membresía · 7 clases</span>
-          <h3>Starter</h3>
-          <p>Ideal para iniciar tu rutina y entrenar a tu propio ritmo.</p>
+          <span class="mono" style="color:var(--pink-hi)">Paquete · 7 sesiones</span>
+          <h3>7 Clases</h3>
+          <p>Ideal para iniciar tu rutina, quemar calorías y mejorar tu resistencia.</p>
         </div>
-        <div class="price-row"><span class="pr">S/ 69</span><span class="mono mut">7 clases</span></div>
-        <a class="btn s" data-wa="Hola, quiero la membresía Starter (7 clases - S/ 69) en Alevé" href="https://wa.me/51953460634">Elegir <i>→</i></a>
-      </li>
-      <li>
-        <div class="nm">
-          <span class="mono" style="color:var(--pink-hi)">Membresía · 12 clases</span>
-          <h3>Power</h3>
-          <p>Más clases y más energía para cuidar tu salud semana a semana.</p>
-        </div>
-        <div class="price-row"><span class="pr">S/ 109</span><span class="mono mut">12 clases</span></div>
-        <a class="btn s" data-wa="Hola, quiero la membresía Power (12 clases - S/ 109) en Alevé" href="https://wa.me/51953460634">Elegir <i>→</i></a>
+        <div class="price-row"><span class="pr">S/ 60</span><span class="mono mut">7 clases</span></div>
+        <a class="btn s" data-wa="Hola, quiero el paquete de 7 clases en ALÉVÉ (S/ 60)" href="https://wa.me/51953460634">Elegir paquete <i>→</i></a>
       </li>
       <li class="rec">
         <div class="nm">
-          <span class="rec-badge">Recomendado · 20 clases</span>
-          <h3>Pro</h3>
-          <p>Constancia de alto nivel para transformar tu esfuerzo en resultados.</p>
+          <span class="rec-badge">Más elegido · 12 sesiones</span>
+          <h3>12 Clases</h3>
+          <p>Constancia semana a semana para tonificar tu cuerpo y subir tu nivel.</p>
         </div>
-        <div class="price-row"><span class="pr">S/ 179</span><span class="mono mut">20 clases</span></div>
-        <a class="btn a s" data-wa="Hola, quiero la membresía Pro (20 clases - S/ 179) en Alevé" href="https://wa.me/51953460634">Elegir <i>→</i></a>
+        <div class="price-row"><span class="pr">S/ 110</span><span class="mono mut">12 clases</span></div>
+        <a class="btn a s" data-wa="Hola, quiero el paquete de 12 clases en ALÉVÉ (S/ 110)" href="https://wa.me/51953460634">Elegir paquete <i>→</i></a>
       </li>
       <li>
         <div class="nm">
-          <span class="mono" style="color:var(--pink-hi)">Membresía · 40 clases</span>
-          <h3>Elite</h3>
-          <p>Máxima evolución para quienes superan sus límites cada día.</p>
+          <span class="mono" style="color:var(--pink-hi)">Paquete · 24 sesiones</span>
+          <h3>24 Clases</h3>
+          <p>Máxima constancia y resultados visibles para superar tus límites cada día.</p>
         </div>
-        <div class="price-row"><span class="pr">S/ 329</span><span class="mono mut">40 clases</span></div>
-        <a class="btn s" data-wa="Hola, quiero la membresía Elite (40 clases - S/ 329) en Alevé" href="https://wa.me/51953460634">Elegir <i>→</i></a>
+        <div class="price-row"><span class="pr">S/ 224</span><span class="mono mut">24 clases</span></div>
+        <a class="btn s" data-wa="Hola, quiero el paquete de 24 clases en ALÉVÉ (S/ 224)" href="https://wa.me/51953460634">Elegir paquete <i>→</i></a>
       </li>
     </ul>
 
-    <div class="psub prd"><span class="pill-dot" aria-hidden="true"></span><b>FB Boxing</b><span class="mono mut">Boxeo mixto · Desde los 5 años · Piso 1</span></div>
+    <div class="psub prd"><span class="pill-dot" aria-hidden="true"></span><b>FB Boxing</b><span class="mono mut">Boxeo mixto · Entrena, libera, supera · Piso 1</span></div>
     <ul class="mn fb" id="plistfb">
       <li>
         <div class="nm">
-          <span class="mono" style="color:var(--red-hi)">Boxeo Mixto · José Luis Blanco</span>
-          <h3>FB Boxing mensual</h3>
-          <p>12 clases al mes en horario flexible de lunes a sábado (6:00 a. m. a 10:00 p. m.). Mixto para hombres y mujeres desde los 5 años.</p>
+          <span class="mono" style="color:var(--red-hi)">Clase de prueba · 1 sesión</span>
+          <h3>Clase suelta</h3>
+          <p>Pon tus límites a prueba con una sesión completa de boxeo mixto: mejora tu condición física y reduce el estrés.</p>
         </div>
-        <div class="price-row">
-          <span class="pr">S/ 120</span>
-          <a class="btn a" data-wafb="Hola, quiero el plan mensual de FB Boxing" href="https://wa.me/51953460634">Elegir plan <i>→</i></a>
+        <div class="price-row"><span class="pr">S/ 12</span><span class="mono mut">1 clase</span></div>
+        <a class="btn s" data-wafb="Hola, quiero reservar una clase suelta de FB Boxing (S/ 12)" href="https://wa.me/51953460634">Reservar clase <i>→</i></a>
+      </li>
+      <li class="rec">
+        <div class="nm">
+          <span class="rec-badge">Plan oficial · 12 clases/mes</span>
+          <h3>Mes completo</h3>
+          <p>12 clases al mes en horario flexible de lunes a sábado (6:00 a. m. a 10:00 p. m.). Mixto desde los 5 años con José Luis Blanco.</p>
         </div>
+        <div class="price-row"><span class="pr">S/ 120</span><span class="mono mut">mes completo</span></div>
+        <a class="btn a s" data-wafb="Hola, quiero el plan Mes completo de FB Boxing (S/ 120)" href="https://wa.me/51953460634">Elegir mes completo <i>→</i></a>
       </li>
     </ul>
+
+    <div class="psub pco"><span class="pill-dot" aria-hidden="true"></span><b>ALÉVÉ &amp; FB · Combinados</b><span class="mono mut">Entrena más, por menos · Dos disciplinas, una sola pasión</span></div>
+    <ul class="mn combo" id="plistcombo">
+      <li>
+        <div class="nm">
+          <span class="mono" style="color:var(--pink-hi)">Indoor Cycling + Boxeo</span>
+          <h3>Pack Starter</h3>
+          <p><strong>3 clases combinadas</strong> (1 Ciclo + 2 Box). Mejora tu resistencia, tonifica tu cuerpo y libera tu mente.</p>
+        </div>
+        <div class="price-row"><span class="pr">S/ 30</span><span class="mono mut">1 ciclo + 2 box</span></div>
+        <a class="btn s" data-wa="Hola, quiero el Pack Starter combinado ALÉVÉ & FB (3 clases: 1 Ciclo + 2 Box - S/ 30)" href="https://wa.me/51953460634">Elegir Pack Starter <i>→</i></a>
+      </li>
+      <li>
+        <div class="nm">
+          <span class="mono" style="color:var(--pink-hi)">Indoor Cycling + Boxeo</span>
+          <h3>Pack Power</h3>
+          <p><strong>5 clases combinadas</strong> (3 Ciclo + 2 Box). El balance perfecto entre cardio intenso y potencia de ring.</p>
+        </div>
+        <div class="price-row"><span class="pr">S/ 50</span><span class="mono mut">3 ciclo + 2 box</span></div>
+        <a class="btn s" data-wa="Hola, quiero el Pack Power combinado ALÉVÉ & FB (5 clases: 3 Ciclo + 2 Box - S/ 50)" href="https://wa.me/51953460634">Elegir Pack Power <i>→</i></a>
+      </li>
+      <li class="rec">
+        <div class="nm">
+          <span class="rec-badge">Mejor valor · 10 clases</span>
+          <h3>Pack Elite</h3>
+          <p><strong>10 clases combinadas</strong> (5 Ciclo + 5 Box). Entrena diferente y lleva tu condición física al siguiente nivel.</p>
+        </div>
+        <div class="price-row"><span class="pr">S/ 95</span><span class="mono mut">5 ciclo + 5 box</span></div>
+        <a class="btn a s" data-wa="Hola, quiero el Pack Elite combinado ALÉVÉ & FB (10 clases: 5 Ciclo + 5 Box - S/ 95)" href="https://wa.me/51953460634">Elegir Pack Elite <i>→</i></a>
+      </li>
+    </ul>
+
+    <div class="flyer-head">
+      <h3>Flyers <em>oficiales.</em></h3>
+      <span class="mono mut">Paquetes vigentes · Toca para ampliar</span>
+    </div>
+    <div class="flyer-gal" id="flyergal">
+      <button type="button" class="flyer-card" data-lb="flyerAleve" aria-label="Ampliar flyer oficial de paquetes ALÉVÉ Indoor Cycling">
+        <img src="fotos/flyer-aleve-paquetes.jpg" alt="Paquetes oficiales ALÉVÉ Indoor Cycling: 1 clase S/ 10, 7 clases S/ 60, 12 clases S/ 110, 24 clases S/ 224" loading="lazy">
+        <span class="flyer-cap"><b>ALÉVÉ · Paquetes</b><span>Ampliar ↗</span></span>
+      </button>
+      <button type="button" class="flyer-card is-fb" data-lb="flyerFb" aria-label="Ampliar flyer oficial de precios FB Boxing">
+        <img src="fotos/flyer-fb-boxeo.jpg" alt="Precios oficiales FB Boxeo: Clase suelta S/ 12 y Mes completo S/ 120" loading="lazy">
+        <span class="flyer-cap"><b>FB Boxeo · Tarifas</b><span>Ampliar ↗</span></span>
+      </button>
+      <button type="button" class="flyer-card" data-lb="flyerCombo" aria-label="Ampliar flyer oficial de paquetes combinados ALÉVÉ y FB">
+        <img src="fotos/flyer-combo-paquetes.jpg" alt="Paquetes combinados ALÉVÉ y FB: Pack Starter S/ 30, Pack Power S/ 50, Pack Elite S/ 95" loading="lazy">
+        <span class="flyer-cap"><b>ALÉVÉ &amp; FB · Packs</b><span>Ampliar ↗</span></span>
+      </button>
+    </div>
+
     <p class="note">Precios expresados en soles (PEN). Confirma promociones vigentes y cupos disponibles por WhatsApp.</p>
   </div>
 </section>
@@ -2642,7 +2774,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
     <div class="faq-list">
       <details><summary>¿Necesito experiencia previa?</summary><p>No. En ALÉVÉ te ayudamos a ajustar la bici desde cero y tú regulas la intensidad. En FB Boxing todos los niveles son bienvenidos y se enseña la técnica paso a paso.</p></details>
       <details><summary>¿El boxeo es mixto y desde qué edad se puede entrenar?</summary><p>Sí, FB Boxing es 100 % mixto (hombres y mujeres) y recibe alumnos a partir de los 5 años, con entrenamientos adaptados a cada nivel por el entrenador nacional José Luis Blanco.</p></details>
-      <details><summary>¿Cuánto cuesta el plan de FB Boxing?</summary><p>El plan mensual cuesta S/ 120 e incluye 12 clases al mes.</p></details>
+      <details><summary>¿Cuánto cuesta el plan de FB Boxing?</summary><p>Puedes entrenar con Clase suelta a S/ 12 o el Mes completo a S/ 120 (12 clases al mes). También contamos con paquetes combinados ALÉVÉ &amp; FB desde S/ 30.</p></details>
       <details><summary>¿En qué horario atiende FB Boxing?</summary><p>De lunes a sábado, en horario corrido de 6:00 a. m. a 10:00 p. m.</p></details>
       <details><summary>¿Qué debo llevar a mi primera clase de cycling?</summary><p>Ropa deportiva cómoda, una toalla pequeña y agua para hidratarte. Consúltanos sobre el calzado recomendado al reservar.</p></details>
       <details><summary>¿Cómo reservo mi clase?</summary><p>Elige tu turno en la sección Horarios y se abrirá WhatsApp con tu reserva lista, o escríbenos directamente al +51 953 460 634.</p></details>
@@ -2868,8 +3000,8 @@ function fbStatus(){
 }
 fbStatus();setInterval(fbStatus,60000);
 
-// Pausar otros videos de FB Boxing cuando uno se reproduce y ubicar el frame inicial exacto
-const fbVids=$$('#fbreels video');
+// Pausar otros videos (ALÉVÉ y FB Boxing) cuando uno se reproduce y ubicar el frame inicial exacto
+const fbVids=$$('#alevereels video, #fbreels video');
 fbVids.forEach(v=>{
   const st=+v.dataset.start||0;
   if(st){
@@ -2954,7 +3086,10 @@ Promise.all(names.map(loadFoto)).then(ims=>{
     ['fbtr3','fotos/fb-trayectoria-3.jpg','Campeones en el ring · Trofeo y diploma FDPB'],
     ['fbtr4','fotos/fb-trayectoria-4.jpg','Juegos Bolivarianos de la Juventud · Sucre 2024'],
     ['fbtr5','fotos/fb-trayectoria-5.jpg','Selección Peruana de Boxeo · Preparación oficial'],
-    ['fbtr6','fotos/fb-trayectoria-6.jpg','José Luis Blanco · Panam Sports Organization']
+    ['fbtr6','fotos/fb-trayectoria-6.jpg','José Luis Blanco · Panam Sports Organization'],
+    ['flyerAleve','fotos/flyer-aleve-paquetes.jpg','ALÉVÉ · Paquetes oficiales (1, 7, 12 y 24 clases)'],
+    ['flyerFb','fotos/flyer-fb-boxeo.jpg','FB Boxeo · Clase suelta S/ 12 y Mes completo S/ 120'],
+    ['flyerCombo','fotos/flyer-combo-paquetes.jpg','ALÉVÉ & FB · Paquetes combinados (Starter, Power y Elite)']
   ].forEach(([k,s,c])=>addLb(k,s,c));
   SL=salaN.filter(n=>got[n]);
   if(SL.length){
@@ -3008,20 +3143,21 @@ function paintNews(){
   $('#newsgrid').replaceChildren(...items.map(newsCard));
 }
 
-// Planes (los de ALÉVÉ y FB Boxing pueden venir de la base de datos)
-function planLi(x,fbx){
+// Planes (los de ALÉVÉ, FB Boxing y combinados pueden venir de la base de datos)
+function planLi(x,kind){
+  const fbx=kind==='boxeo',co=kind==='combo';
   const li=mk('li',x.featured?'rec':''),nm=mk('div','nm');
-  if(fbx)nm.append(mk('span','mono','Freddy Blanco Boxing'));
-  if(x.featured&&!fbx)nm.append(mk('span','rec-badge','Recomendado'));
+  if(x.featured)nm.append(mk('span','rec-badge',fbx?'Plan oficial':co?'Mejor valor':'Más elegido'));
+  else if(fbx)nm.append(mk('span','mono','FB Boxing · Boxeo Mixto'));
+  else if(co)nm.append(mk('span','mono','Indoor Cycling + Boxeo'));
   nm.append(mk('h3',null,x.name),mk('p',null,x.description||''));
   const prRow=mk('div','price-row');
   prRow.append(mk('span','pr','S/ '+Number(x.price).toLocaleString('es-PE',{maximumFractionDigits:2})));
-  const a=mk('a','btn'+(fbx?' a':x.featured?' a s':' s'));
-  a.append(fbx?'Elegir plan ':'Elegir ',mk('i',null,'→'));
+  const a=mk('a','btn'+(x.featured?' a s':' s'));
+  a.append('Elegir plan ',mk('i',null,'→'));
   a.target='_blank';a.rel='noopener';
-  a.href=wa(`Hola, quiero el plan ${x.name}`,fbx?CFG.waFB:CFG.wa);
-  if(fbx){prRow.append(a);li.append(nm,prRow)}
-  else{li.append(nm,prRow,a)}
+  a.href=wa(`Hola, quiero el plan ${x.name} (S/ ${Number(x.price)})`,fbx?CFG.waFB:CFG.wa);
+  li.append(nm,prRow,a);
   return li;
 }
 //SUPABASE_START
@@ -3031,16 +3167,20 @@ function planLi(x,fbx){
   if(!c||!c.url||c.url.includes('TU-PROYECTO'))return;
   const rest=async p=>{try{const r=await fetch(`${c.url}/rest/v1/${p}`,{headers:{apikey:c.key,Authorization:'Bearer '+c.key}});return r.ok?await r.json():null}catch(e){return null}};
   const [pl0,sc,nw]=await Promise.all([
-    rest('plans?select=name,price,description,featured,discipline&active=eq.true&order=id'),
+    rest('plans?select=name,price,description,featured,discipline&active=eq.true&order=price,id'),
     rest('schedule?select=dow,at,kind,coach&active=eq.true&order=dow,at'),
     rest('news?select=title,body,image_url,video_url,created_at&published=eq.true&order=created_at.desc&limit=12')
   ]);
-  const pl=pl0||await rest('plans?select=name,price,description,featured&active=eq.true&order=id');
+  const pl=pl0||await rest('plans?select=name,price,description,featured&active=eq.true&order=price,id');
   if(Array.isArray(pl)&&pl.length){
-    const cy=pl.filter(x=>x.discipline!=='boxeo'),bx=pl.filter(x=>x.discipline==='boxeo');
-    const legacyCy=cy.length===4&&cy[0].name==='Clase suelta'&&Number(cy[0].price)===25;
-    if(cy.length&&!legacyCy)$('#plist').replaceChildren(...cy.map(x=>planLi(x,false)));
-    if(bx.length)$('#plistfb').replaceChildren(...bx.map(x=>planLi(x,true)));
+    const cy=pl.filter(x=>x.discipline!=='boxeo'&&x.discipline!=='combo');
+    const bx=pl.filter(x=>x.discipline==='boxeo');
+    const co=pl.filter(x=>x.discipline==='combo');
+    const legacyCy=(cy.length===4&&cy[0].name==='Clase suelta'&&Number(cy[0].price)===25)||cy.some(x=>x.name==='Pro'&&Number(x.price)===179);
+    const legacyBx=bx.length===1&&Number(bx[0].price)===120;
+    if(cy.length&&!legacyCy)$('#plist').replaceChildren(...cy.map(x=>planLi(x,'cycling')));
+    if(bx.length&&!legacyBx)$('#plistfb').replaceChildren(...bx.map(x=>planLi(x,'boxeo')));
+    if(co.length&&$('#plistcombo'))$('#plistcombo').replaceChildren(...co.map(x=>planLi(x,'combo')));
   }
   if(Array.isArray(sc)){SCH={};sc.forEach(x=>{(SCH[x.dow]=SCH[x.dow]||[]).push({t:String(x.at).slice(0,5),c:x.kind==='cycling',who:x.coach||''})});build()}
   if(Array.isArray(nw)){dbNews=nw.map(x=>({title:x.title,body:x.body,image:x.image_url,video:x.video_url,date:x.created_at}));paintNews()}
