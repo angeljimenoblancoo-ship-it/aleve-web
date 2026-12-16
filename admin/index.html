@@ -821,6 +821,12 @@ label{display:grid;gap:6px;color:var(--mut);font:500 .8rem var(--body)}
           <h3><span class="pill-dot red"></span>FB Boxing · Boxeo</h3>
         </div>
         <div id="plBx"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3><span class="pill-dot" style="background:linear-gradient(135deg,var(--pink),var(--red))"></span>ALÉVÉ &amp; FB · Combinados</h3>
+        </div>
+        <div id="plCo"></div>
         <p class="m" id="pm"></p>
       </div>
     </section>
@@ -1161,11 +1167,13 @@ $('#na').addEventListener('click',async()=>{
 // ==================== 3. COBRAR ====================
 function prep(){
   const activePlans=plans.filter(p=>p.active);
-  const cy=activePlans.filter(p=>p.discipline!=='boxeo');
+  const cy=activePlans.filter(p=>p.discipline!=='boxeo'&&p.discipline!=='combo');
   const bx=activePlans.filter(p=>p.discipline==='boxeo');
+  const co=activePlans.filter(p=>p.discipline==='combo');
   const opt=p=>`<option value="${p.id}">${esc(p.name)} · ${money(p.price)} (${p.days}d)</option>`;
   $('#cp').innerHTML=(cy.length?`<optgroup label="ALÉVÉ Indoor Cycling">${cy.map(opt).join('')}</optgroup>`:'')+
-    (bx.length?`<optgroup label="FB Boxing">${bx.map(opt).join('')}</optgroup>`:'');
+    (bx.length?`<optgroup label="FB Boxing">${bx.map(opt).join('')}</optgroup>`:'')+
+    (co.length?`<optgroup label="ALÉVÉ & FB · Combinados">${co.map(opt).join('')}</optgroup>`:'');
   $('#cr').textContent='';
 }
 $('#pmPills').addEventListener('click',e=>{
@@ -1279,10 +1287,12 @@ function planRowHtml(p){
   </div>`;
 }
 function planList(){
-  const cy=plans.filter(p=>p.discipline!=='boxeo');
+  const cy=plans.filter(p=>p.discipline!=='boxeo'&&p.discipline!=='combo');
   const bx=plans.filter(p=>p.discipline==='boxeo');
+  const co=plans.filter(p=>p.discipline==='combo');
   $('#plCy').innerHTML=cy.map(planRowHtml).join('')||'<span class="empty">Sin planes de ALÉVÉ.</span>';
   $('#plBx').innerHTML=bx.map(planRowHtml).join('')||'<span class="empty">Sin planes de FB Boxing.</span>';
+  if($('#plCo'))$('#plCo').innerHTML=co.map(planRowHtml).join('')||'<span class="empty">Sin paquetes combinados.</span>';
 }
 $('#v-planes').addEventListener('click',async e=>{
   const b=e.target.closest('[data-s]');if(!b)return;
