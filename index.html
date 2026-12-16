@@ -341,30 +341,32 @@ html:not(.ld) #ld{pointer-events:none}
   font-size:.84rem;
 }
 .promo-in{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;
   text-align:center;
 }
 .promo-tag{
-  display:inline-flex;align-items:center;gap:7px;
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
   padding:3px 10px;border-radius:var(--r-pill);
   background:var(--red);color:#fff;
   font:700 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;
   box-shadow:0 0 18px rgba(240,40,58,.55);
 }
-.promo-tag i{width:6px;height:6px;border-radius:50%;background:#fff;animation:pu2 1.8s ease-out infinite}
-.promo-in strong{color:#fff;font-weight:700}
+.promo-tag i{width:6px;height:6px;border-radius:50%;background:#fff;animation:puw 1.8s ease-out infinite}
+.promo-in strong{color:#fff;font-weight:700;white-space:nowrap}
 .promo-in span.sep{color:var(--dim)}
 .promo-link{
-  display:inline-flex;align-items:center;gap:5px;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
   padding:4px 12px;border-radius:var(--r-pill);
   border:1px solid rgba(240,40,58,.55);background:rgba(240,40,58,.14);
   color:#fff;font:700 .76rem var(--body);
   transition:background-color .2s,transform .15s;
 }
 .promo-link:hover{background:var(--red);transform:translateY(-1px)}
+@media(max-width:980px){
+  .promo-in .hide-xs{display:none}
+}
 @media(max-width:600px){
   .promo-bar{font-size:.78rem;padding:8px 0}
-  .promo-in .hide-xs{display:none}
 }
 
 /* ==================== HEADER / NAV ==================== */
@@ -978,6 +980,7 @@ html:not(.ld) #ld{pointer-events:none}
 }
 .open.off .dot{background:#78716c;animation:none}
 @keyframes pu2{0%{box-shadow:0 0 0 0 rgba(34,197,94,.65)}70%,100%{box-shadow:0 0 0 9px transparent}}
+@keyframes puw{0%{box-shadow:0 0 0 0 rgba(255,255,255,.72)}70%,100%{box-shadow:0 0 0 8px transparent}}
 
 /* Galería de videos FB Boxing */
 .fb-reels-head{
@@ -1074,7 +1077,7 @@ html:not(.ld) #ld{pointer-events:none}
   font:700 .66rem var(--mono);letter-spacing:.12em;text-transform:uppercase;
   box-shadow:0 0 18px rgba(240,40,58,.6);
 }
-.inaug-live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:pu2 1.8s ease-out infinite}
+.inaug-live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:puw 1.8s ease-out infinite}
 .inaug-banner h3{
   font-size:clamp(2rem,4.6vw,3.3rem);
   line-height:.92;color:#fff;margin-bottom:10px;
@@ -1451,7 +1454,9 @@ html:not(.ld) #ld{pointer-events:none}
 }
 .mn.fb li:hover{border-color:rgba(240,40,58,.8);box-shadow:0 26px 56px -20px rgba(240,40,58,.48)}
 .mn.fb .rec-badge{background:var(--red);color:#fff}
-.mn.fb .pr{color:var(--red-hi)}
+.mn.fb .pr,.mn.fb li.rec .pr{color:var(--red-hi)}
+.mn.fb .nm .mono{color:var(--red-hi)}
+.mn.combo .nm .mono{color:var(--pink-hi)}
 @media(max-width:740px){.mn.fb{grid-template-columns:1fr}}
 
 /* Paquetes combinados ALÉVÉ & FB */
@@ -2025,6 +2030,10 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
     border-color:rgba(240,40,58,.62);
     box-shadow:inset 0 0 32px -8px rgba(240,40,58,.3),0 16px 42px -10px rgba(240,40,58,.52);
   }
+  .mn.fb li.rec{
+    border-color:rgba(240,40,58,.82);
+    box-shadow:inset 0 0 32px -8px rgba(240,40,58,.36),0 16px 44px -8px rgba(240,40,58,.6);
+  }
   .loc-card,.arch-card,.nw{
     border-color:rgba(255,45,149,.25);
     box-shadow:0 12px 34px -14px rgba(255,45,149,.28);
@@ -2114,10 +2123,10 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
 <div class="promo-bar fb" role="region" aria-label="Aviso de inauguración">
   <div class="w promo-in">
     <span class="promo-tag"><i></i>Gran Inauguración</span>
-    <strong>FB Boxing · Viernes 6:00 p. m.</strong>
+    <strong>FB Boxing · Viernes 6:00 p.m.</strong>
     <span class="sep hide-xs">·</span>
-    <span class="mut hide-xs">Boxeo mixto (hombres y mujeres) · Av. Unión N° 129</span>
-    <a class="promo-link" data-wafb="Hola, quiero confirmar mi asistencia a la inauguración de FB Boxing este viernes a las 6:00 p. m." href="https://wa.me/51953460634">Confirmar cupo →</a>
+    <span class="mut hide-xs">Boxeo mixto · Av. Unión N° 129</span>
+    <a class="promo-link" data-wafb="Hola, quiero confirmar mi asistencia a la inauguración de FB Boxing este viernes a las 6:00 p.m." href="https://wa.me/51953460634">Confirmar cupo →</a>
   </div>
 </div>
 
@@ -2239,7 +2248,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
           <span class="side-badge"><i></i>Piso 1 · Mixto</span>
         </div>
         <div class="side-body">
-          <span class="inaug-chip"><i></i>Inauguración · Viernes 6:00 p. m.</span>
+          <span class="inaug-chip"><i></i>Inauguración · Viernes 6:00 p.m.</span>
           <div>
             <div class="mono" style="color:var(--red-hi);margin-bottom:6px">José Luis Blanco · Entrenador Nacional</div>
             <h2>FB <span>Boxing</span></h2>
@@ -2250,7 +2259,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>Define tu cuerpo, gana disciplina y supera tus límites</li>
           </ul>
           <div class="sbtn">
-            <a class="btn a" data-wafb="Hola, quiero información e inscribirme a la inauguración de FB Boxing este viernes a las 6:00 p. m." href="https://wa.me/51953460634">Reservar para inauguración <i>→</i></a>
+            <a class="btn a" data-wafb="Hola, quiero información e inscribirme a la inauguración de FB Boxing este viernes a las 6:00 p.m." href="https://wa.me/51953460634">Reservar para inauguración <i>→</i></a>
             <a class="btn" href="#boxeo">Conocer más</a>
           </div>
         </div>
@@ -2260,9 +2269,9 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
 
   <div class="w">
     <div class="facts">
-      <div class="fact"><span class="mono">ALÉVÉ · Mañana</span><b>Mar a Vie 8:30 a. m. · Sáb 9:00 a. m.</b></div>
-      <div class="fact"><span class="mono">ALÉVÉ · Noche</span><b>Lun a Vie 6:30 p. m. y 8:00 p. m.</b></div>
-      <div class="fact is-fb"><span class="mono">FB Boxing · Lunes a sábado</span><b>Horario corrido: 6:00 a. m. a 10:00 p. m.</b></div>
+      <div class="fact"><span class="mono">ALÉVÉ · Mañana</span><b>Mar a Vie 8:30 a.m. · Sáb 9:00 a.m.</b></div>
+      <div class="fact"><span class="mono">ALÉVÉ · Noche</span><b>Lun a Vie 6:30 p.m. y 8:00 p.m.</b></div>
+      <div class="fact is-fb"><span class="mono">FB Boxing · Lunes a sábado</span><b>Horario corrido: 6:00 a.m. a 10:00 p.m.</b></div>
       <div class="fact is-loc"><span class="mono">Ubicación</span><b data-addr>Av. Unión N° 129</b></div>
     </div>
   </div>
@@ -2361,15 +2370,15 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
           <span class="inaug-live"><i></i>Gran Inauguración</span>
           <span class="mono mut">Piso 1 · Av. Unión N° 129, Pueblo Nuevo</span>
         </div>
-        <h3>Inauguramos este <em>viernes a las 6:00 p. m.</em></h3>
+        <h3>Inauguramos este <em>viernes a las 6:00 p.m.</em></h3>
         <p>Se encienden las luces y suena la campana oficial de <strong>FB Boxing</strong>. Ven a vivir la inauguración de nuestro espacio de <strong>boxeo mixto</strong> (hombres, mujeres y niños desde los 5 años), conoce al entrenador nacional <strong>José Luis Blanco</strong> y separa tu matrícula desde el primer día.</p>
       </div>
       <div class="inaug-right">
         <div class="inaug-date">
           <small>Viernes · Apertura oficial</small>
-          <b>6:00 P. M.</b>
+          <b>6:00 P.M.</b>
         </div>
-        <a class="btn a" data-wafb="Hola, quiero asistir a la gran inauguración de FB Boxing este viernes a las 6:00 p. m." href="https://wa.me/51953460634">Confirmar asistencia <i>→</i></a>
+        <a class="btn a" data-wafb="Hola, quiero asistir a la gran inauguración de FB Boxing este viernes a las 6:00 p.m." href="https://wa.me/51953460634">Confirmar asistencia <i>→</i></a>
       </div>
     </div>
 
@@ -2384,8 +2393,8 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
         <div class="nums">
           <div><b>Mixto · 5+</b><span>Hombres, mujeres y niños</span></div>
           <div><b>12 clases</b><span>Incluidas al mes</span></div>
-          <div><b>S/ 120</b><span>Plan mensual</span></div>
-          <div><b>L a S</b><span>6:00 a. m. a 10:00 p. m.</span></div>
+          <div><b>S/ 120</b><span>Mes · S/ 12 clase suelta</span></div>
+          <div><b>L a S</b><span>6:00 a.m. a 10:00 p.m.</span></div>
         </div>
         <div class="sbtn">
           <a class="btn a" data-wafb="Hola, quiero información de FB Boxing (boxeo mixto)" href="https://wa.me/51953460634">Escribir a FB Boxing <i>→</i></a>
@@ -2491,8 +2500,8 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
     <div class="fbh fb">
       <div>
         <span class="mono">FB Boxing · Boxeo Mixto · Piso 1</span>
-        <b>Lunes a sábado · 6:00 a. m. a 10:00 p. m.</b>
-        <p>Boxeo mixto (hombres y mujeres) desde los 5 años. Gran inauguración este viernes a las 6:00 p. m.</p>
+        <b>Lunes a sábado · 6:00 a.m. a 10:00 p.m.</b>
+        <p>Boxeo mixto (hombres y mujeres) desde los 5 años. Gran inauguración este viernes a las 6:00 p.m.</p>
       </div>
       <a class="btn a s" data-wafb="Hola, quiero información de FB Boxing" href="https://wa.me/51953460634">Consultar horario <i>→</i></a>
     </div>
@@ -2563,7 +2572,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
         <div class="nm">
           <span class="rec-badge">Plan oficial · 12 clases/mes</span>
           <h3>Mes completo</h3>
-          <p>12 clases al mes en horario flexible de lunes a sábado (6:00 a. m. a 10:00 p. m.). Mixto desde los 5 años con José Luis Blanco.</p>
+          <p>12 clases al mes en horario flexible de lunes a sábado (6:00 a.m. a 10:00 p.m.). Mixto desde los 5 años con José Luis Blanco.</p>
         </div>
         <div class="price-row"><span class="pr">S/ 120</span><span class="mono mut">mes completo</span></div>
         <a class="btn a s" data-wafb="Hola, quiero el plan Mes completo de FB Boxing (S/ 120)" href="https://wa.me/51953460634">Elegir mes completo <i>→</i></a>
@@ -2706,9 +2715,9 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
             <a class="btn a s" href="#horarios">Ver horarios <i>→</i></a>
           </div>
           <div class="fl-i op" data-f="1">
-            <div class="fl-i-top"><span class="st">Inaugura Vie 6 p. m.</span><span class="floor-tag">Primer piso</span></div>
+            <div class="fl-i-top"><span class="st">Inaugura Vie 6 p.m.</span><span class="floor-tag">Primer piso</span></div>
             <h3>Piso 1 · FB Boxing (Mixto)</h3>
-            <p>Entrenamiento de boxeo mixto para hombres y mujeres de lunes a sábado, de 6:00 a. m. a 10:00 p. m., dirigido por José Luis Blanco.</p>
+            <p>Entrenamiento de boxeo mixto para hombres y mujeres de lunes a sábado, de 6:00 a.m. a 10:00 p.m., dirigido por José Luis Blanco.</p>
             <a class="btn a s" data-wafb="Hola, quiero información de FB Boxing" href="https://wa.me/51953460634">Escribir a FB Boxing <i>→</i></a>
           </div>
         </div>
@@ -2775,7 +2784,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
       <details><summary>¿Necesito experiencia previa?</summary><p>No. En ALÉVÉ te ayudamos a ajustar la bici desde cero y tú regulas la intensidad. En FB Boxing todos los niveles son bienvenidos y se enseña la técnica paso a paso.</p></details>
       <details><summary>¿El boxeo es mixto y desde qué edad se puede entrenar?</summary><p>Sí, FB Boxing es 100 % mixto (hombres y mujeres) y recibe alumnos a partir de los 5 años, con entrenamientos adaptados a cada nivel por el entrenador nacional José Luis Blanco.</p></details>
       <details><summary>¿Cuánto cuesta el plan de FB Boxing?</summary><p>Puedes entrenar con Clase suelta a S/ 12 o el Mes completo a S/ 120 (12 clases al mes). También contamos con paquetes combinados ALÉVÉ &amp; FB desde S/ 30.</p></details>
-      <details><summary>¿En qué horario atiende FB Boxing?</summary><p>De lunes a sábado, en horario corrido de 6:00 a. m. a 10:00 p. m.</p></details>
+      <details><summary>¿En qué horario atiende FB Boxing?</summary><p>De lunes a sábado, en horario corrido de 6:00 a.m. a 10:00 p.m.</p></details>
       <details><summary>¿Qué debo llevar a mi primera clase de cycling?</summary><p>Ropa deportiva cómoda, una toalla pequeña y agua para hidratarte. Consúltanos sobre el calzado recomendado al reservar.</p></details>
       <details><summary>¿Cómo reservo mi clase?</summary><p>Elige tu turno en la sección Horarios y se abrirá WhatsApp con tu reserva lista, o escríbenos directamente al +51 953 460 634.</p></details>
     </div>
@@ -2861,7 +2870,7 @@ $$('.drawer a').forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('on'))toggleMenu(false)});
 
 const lima=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'America/Lima'}));
-const fmt=t=>{const h=+t.slice(0,2);return((h%12)||12)+':'+t.slice(3,5)+' '+(h<12?'a. m.':'p. m.')};
+const fmt=t=>{const h=+t.slice(0,2);return((h%12)||12)+':'+t.slice(3,5)+' '+(h<12?'a.m.':'p.m.')};
 const DN=['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'],DL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 
 // Reloj de cadencia
@@ -3150,7 +3159,7 @@ function planLi(x,kind){
   if(x.featured)nm.append(mk('span','rec-badge',fbx?'Plan oficial':co?'Mejor valor':'Más elegido'));
   else if(fbx)nm.append(mk('span','mono','FB Boxing · Boxeo Mixto'));
   else if(co)nm.append(mk('span','mono','Indoor Cycling + Boxeo'));
-  nm.append(mk('h3',null,x.name),mk('p',null,x.description||''));
+  nm.append(mk('h3',null,x.name),mk('p',null,(x.description||'').replace(/\b([ap])\.\s+m\./gi,'$1.m.')));
   const prRow=mk('div','price-row');
   prRow.append(mk('span','pr','S/ '+Number(x.price).toLocaleString('es-PE',{maximumFractionDigits:2})));
   const a=mk('a','btn'+(x.featured?' a s':' s'));

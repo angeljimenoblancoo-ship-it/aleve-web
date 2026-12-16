@@ -939,13 +939,13 @@ const WK={1:'18:30c,20:00c|Geanina',2:'08:30c,18:30c,20:00c|Geanina',3:'08:30c,1
 let sid=0;Object.keys(WK).forEach(d=>WK[d].split(',').forEach(s=>{const[slot,who]=s.split('|');D.schedule.push({id:++sid,dow:+d,at:slot.slice(0,5)+':00',kind:slot.endsWith('c')?'cycling':'boxeo',coach:who||(slot.endsWith('c')?'Ale Mendoza':null),active:true})}));
 D.plans.push(
   {id:5,name:'Clase suelta',price:12,days:1,description:'1 sesión de boxeo mixto. Pon tus límites a prueba.',active:true,featured:false,discipline:'boxeo'},
-  {id:6,name:'Mes completo',price:120,days:30,description:'12 clases al mes (L a S, 6:00 a. m. a 10:00 p. m.). Mixto desde los 5 años.',active:true,featured:true,discipline:'boxeo'},
+  {id:6,name:'Mes completo',price:120,days:30,description:'12 clases al mes (L a S, 6:00 a.m. a 10:00 p.m.). Mixto desde los 5 años.',active:true,featured:true,discipline:'boxeo'},
   {id:7,name:'Pack Starter',price:30,days:15,description:'3 clases combinadas (1 Ciclo + 2 Box). Entrena más, por menos.',active:true,featured:false,discipline:'combo'},
   {id:8,name:'Pack Power',price:50,days:30,description:'5 clases combinadas (3 Ciclo + 2 Box). Cardio intenso y potencia de ring.',active:true,featured:false,discipline:'combo'},
   {id:9,name:'Pack Elite',price:95,days:30,description:'10 clases combinadas (5 Ciclo + 5 Box). Dos disciplinas, una sola pasión.',active:true,featured:true,discipline:'combo'}
 );
 const pic=c=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="${c}"/><text x="200" y="220" font-size="64" text-anchor="middle" fill="#fff" font-family="Arial Black">ALÉVÉ</text></svg>`);
-D.news=[{id:2,title:'Clase especial de aniversario',body:'Este sábado, ride con música en vivo.',image_url:pic('#ff2d95'),video_url:null,published:true,created_at:iso(3,12,0)},{id:1,title:'FB Boxing abre de lunes a sábado',body:'De 6:00 a. m. a 10:00 p. m., desde los 5 años.',image_url:pic('#f0283a'),video_url:'https://youtu.be/dQw4w9WgXcQ',published:true,created_at:iso(9,12,0)}];
+D.news=[{id:2,title:'Clase especial de aniversario',body:'Este sábado, ride con música en vivo.',image_url:pic('#ff2d95'),video_url:null,published:true,created_at:iso(3,12,0)},{id:1,title:'FB Boxing abre de lunes a sábado',body:'De 6:00 a.m. a 10:00 p.m., desde los 5 años.',image_url:pic('#f0283a'),video_url:'https://youtu.be/dQw4w9WgXcQ',published:true,created_at:iso(9,12,0)}];
 const FILES={};
 const maxEnd=id=>D.memberships.filter(x=>x.member_id===id).map(x=>x.ends_on).sort().pop()||null;
 const ROLES={'dueno@aleve.demo':['owner','Dueño'],'recepcion@aleve.demo':['reception','Recepción'],'coach@aleve.demo':['coach','Coach']};
