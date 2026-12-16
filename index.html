@@ -291,7 +291,7 @@ html:not(.ld) #ld{pointer-events:none}
 }
 .ld-h.r .ld-side{animation-delay:.08s}
 @keyframes ldin{from{opacity:0;transform:scale(.86) translateY(10px)}}
-.ld-logo-svg{width:min(30vw,170px);height:auto;filter:drop-shadow(0 0 28px rgba(255,45,149,.55))}
+.ld-logo-svg{width:min(38vw,220px);height:auto;object-fit:contain;filter:drop-shadow(0 0 28px rgba(255,45,149,.55))}
 .ld-f{width:min(32vw,200px);height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:lighten;filter:drop-shadow(0 0 28px rgba(240,40,58,.45))}
 .ld-nm{font:800 clamp(1.4rem,3.6vw,2.2rem)/1 var(--disp);letter-spacing:.12em;text-transform:uppercase}
 .ld-h.l .ld-nm{color:var(--pink)}.ld-h.r .ld-nm{color:var(--red)}
@@ -403,7 +403,7 @@ html:not(.ld) #ld{pointer-events:none}
   display:grid;place-items:center;
   box-shadow:0 0 20px -4px var(--pink-glow);
 }
-.brand-ic svg{width:22px;height:22px}
+.brand-ic svg,.brand-ic img{width:24px;height:24px;object-fit:contain}
 .brand .x{color:var(--dim);font-weight:600;letter-spacing:0;margin:0 -2px}
 .brand .fbw{color:var(--red)}
 @media(max-width:460px){.brand .fbw,.brand .x{display:none}}
@@ -653,8 +653,9 @@ html:not(.ld) #ld{pointer-events:none}
 .inaug-chip i{width:7px;height:7px;border-radius:50%;background:var(--red-hi);box-shadow:0 0 10px var(--red);flex:none}
 
 .aleve-emblem{
-  width:min(100%,210px);
+  width:min(68%,215px);
   height:auto;
+  object-fit:contain;
   filter:drop-shadow(0 0 28px rgba(255,45,149,.45));
 }
 .fb-emblem{
@@ -2060,18 +2061,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
   <div class="ld-h l">
     <div class="ld-bg"></div>
     <div class="ld-side">
-      <svg class="ld-logo-svg" viewBox="0 0 240 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M56 112L108 24L130 62" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="144" cy="40" r="8.5" fill="#ff2d95"/>
-        <path d="M110 66C124 54 140 54 152 65L166 78" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-        <path d="M126 68L114 96L140 100" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="156" cy="96" r="22" stroke="#ff2d95" stroke-width="4.5"/>
-        <path d="M90 108C104 92 124 90 134 106" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
-        <text x="120" y="156" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="34" letter-spacing="10">ALÉVÉ</text>
-        <path d="M52 174H96L104 164L113 184L122 158L131 180L138 174H188" stroke="#ff2d95" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <div class="ld-nm">ALÉVÉ</div>
-      <span class="ld-sub">Indoor cycling</span>
+      <img class="ld-logo-svg" src="fotos/aleve-logo.png" alt="ALÉVÉ Indoor Cycling Studio">
     </div>
   </div>
   <div class="ld-h r">
@@ -2123,10 +2113,10 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
 <div class="promo-bar fb" role="region" aria-label="Aviso de inauguración">
   <div class="w promo-in">
     <span class="promo-tag"><i></i>Gran Inauguración</span>
-    <strong>FB Boxing · Viernes 6:00 p.m.</strong>
+    <strong>FB Boxing · Viernes 5:30 p.m.</strong>
     <span class="sep hide-xs">·</span>
     <span class="mut hide-xs">Boxeo mixto · Av. Unión N° 129</span>
-    <a class="promo-link" data-wafb="Hola, quiero confirmar mi asistencia a la inauguración de FB Boxing este viernes a las 6:00 p.m." href="https://wa.me/51953460634">Confirmar cupo →</a>
+    <a class="promo-link" data-wafb="Hola, quiero confirmar mi asistencia a la inauguración de FB Boxing este viernes a las 5:30 p.m." href="https://wa.me/51953460634">Confirmar cupo →</a>
   </div>
 </div>
 
@@ -2135,12 +2125,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
   <div class="w nv">
     <a class="brand" href="#inicio" aria-label="ALÉVÉ y FB Boxing, inicio">
       <span class="brand-ic" aria-hidden="true">
-        <svg viewBox="0 0 36 36" fill="none">
-          <path d="M7 26L16 8L20.5 15.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="24" cy="11.5" r="2.2" fill="#ff2d95"/>
-          <circle cx="25.5" cy="23.5" r="5" stroke="#ff2d95" stroke-width="2.2"/>
-          <path d="M14.5 23.5H20" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
+        <img src="fotos/aleve-icon.png" alt="">
       </span>
       ALÉVÉ<span class="x">+</span><span class="fbw">FB BOXING</span>
     </a>
@@ -2212,16 +2197,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
       <!-- ALÉVÉ Card -->
       <article class="side pks">
         <div class="side-top">
-          <svg class="aleve-emblem" viewBox="0 0 240 155" fill="none" role="img" aria-label="Logo de ALÉVÉ Indoor Cycling Studio">
-            <path d="M22 92L66 16L86 50" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="99" cy="30" r="7.5" fill="#ff2d95"/>
-            <path d="M68 53C80 42 94 42 105 52L118 64" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
-            <path d="M82 55L71 80L94 84" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="108" cy="80" r="19" stroke="#ff2d95" stroke-width="4.2"/>
-            <path d="M51 90C63 76 80 74 89 88" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
-            <text x="14" y="132" fill="#ffffff" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="34" letter-spacing="10">ALÉVÉ</text>
-            <path d="M14 146H68L75 137L83 153L91 131L99 150L105 146H164" stroke="#ff2d95" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <img class="aleve-emblem" src="fotos/aleve-logo.png" alt="Logo oficial de ALÉVÉ Indoor Cycling Studio">
           <span class="side-badge"><i></i>Piso 2 · Neón</span>
         </div>
         <div class="side-body">
@@ -2248,7 +2224,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
           <span class="side-badge"><i></i>Piso 1 · Mixto</span>
         </div>
         <div class="side-body">
-          <span class="inaug-chip"><i></i>Inauguración · Viernes 6:00 p.m.</span>
+          <span class="inaug-chip"><i></i>Inauguración · Viernes 5:30 p.m.</span>
           <div>
             <div class="mono" style="color:var(--red-hi);margin-bottom:6px">José Luis Blanco · Entrenador Nacional</div>
             <h2>FB <span>Boxing</span></h2>
@@ -2259,7 +2235,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>Define tu cuerpo, gana disciplina y supera tus límites</li>
           </ul>
           <div class="sbtn">
-            <a class="btn a" data-wafb="Hola, quiero información e inscribirme a la inauguración de FB Boxing este viernes a las 6:00 p.m." href="https://wa.me/51953460634">Reservar para inauguración <i>→</i></a>
+            <a class="btn a" data-wafb="Hola, quiero información e inscribirme a la inauguración de FB Boxing este viernes a las 5:30 p.m." href="https://wa.me/51953460634">Reservar para inauguración <i>→</i></a>
             <a class="btn" href="#boxeo">Conocer más</a>
           </div>
         </div>
@@ -2370,15 +2346,15 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
           <span class="inaug-live"><i></i>Gran Inauguración</span>
           <span class="mono mut">Piso 1 · Av. Unión N° 129, Pueblo Nuevo</span>
         </div>
-        <h3>Inauguramos este <em>viernes a las 6:00 p.m.</em></h3>
+        <h3>Inauguramos este <em>viernes a las 5:30 p.m.</em></h3>
         <p>Se encienden las luces y suena la campana oficial de <strong>FB Boxing</strong>. Ven a vivir la inauguración de nuestro espacio de <strong>boxeo mixto</strong> (hombres, mujeres y niños desde los 5 años), conoce al entrenador nacional <strong>José Luis Blanco</strong> y separa tu matrícula desde el primer día.</p>
       </div>
       <div class="inaug-right">
         <div class="inaug-date">
           <small>Viernes · Apertura oficial</small>
-          <b>6:00 P.M.</b>
+          <b>5:30 P.M.</b>
         </div>
-        <a class="btn a" data-wafb="Hola, quiero asistir a la gran inauguración de FB Boxing este viernes a las 6:00 p.m." href="https://wa.me/51953460634">Confirmar asistencia <i>→</i></a>
+        <a class="btn a" data-wafb="Hola, quiero asistir a la gran inauguración de FB Boxing este viernes a las 5:30 p.m." href="https://wa.me/51953460634">Confirmar asistencia <i>→</i></a>
       </div>
     </div>
 
@@ -2501,7 +2477,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
       <div>
         <span class="mono">FB Boxing · Boxeo Mixto · Piso 1</span>
         <b>Lunes a sábado · 6:00 a.m. a 10:00 p.m.</b>
-        <p>Boxeo mixto (hombres y mujeres) desde los 5 años. Gran inauguración este viernes a las 6:00 p.m.</p>
+        <p>Boxeo mixto (hombres y mujeres) desde los 5 años. Gran inauguración este viernes a las 5:30 p.m.</p>
       </div>
       <a class="btn a s" data-wafb="Hola, quiero información de FB Boxing" href="https://wa.me/51953460634">Consultar horario <i>→</i></a>
     </div>
@@ -2715,7 +2691,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
             <a class="btn a s" href="#horarios">Ver horarios <i>→</i></a>
           </div>
           <div class="fl-i op" data-f="1">
-            <div class="fl-i-top"><span class="st">Inaugura Vie 6 p.m.</span><span class="floor-tag">Primer piso</span></div>
+            <div class="fl-i-top"><span class="st">Inaugura Vie 5:30 p.m.</span><span class="floor-tag">Primer piso</span></div>
             <h3>Piso 1 · FB Boxing (Mixto)</h3>
             <p>Entrenamiento de boxeo mixto para hombres y mujeres de lunes a sábado, de 6:00 a.m. a 10:00 p.m., dirigido por José Luis Blanco.</p>
             <a class="btn a s" data-wafb="Hola, quiero información de FB Boxing" href="https://wa.me/51953460634">Escribir a FB Boxing <i>→</i></a>
