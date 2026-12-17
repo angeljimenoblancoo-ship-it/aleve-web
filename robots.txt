@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /demo.html
+Disallow: /supabase/
+
+Sitemap: https://aleve-fb-web.pages.dev/sitemap.xml
