@@ -1798,6 +1798,8 @@ html:not(.ld) #ld{pointer-events:none}
   border:1.5px solid var(--pink);border-radius:50%;
   animation:ping 2.2s ease-out infinite;
 }
+.hs.is-fb{background:var(--red);color:#fff;box-shadow:0 0 18px var(--red)}
+.hs.is-fb::after{border-color:var(--red)}
 @keyframes ping{from{transform:scale(.75);opacity:.95}to{transform:scale(1.7);opacity:0}}
 .lg{
   list-style:none;margin:14px 0 0;padding:0;
@@ -2751,13 +2753,13 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
         <figure class="fig fx" id="f-fachada" hidden>
           <div class="pw">
             <button type="button" data-lb="fachada" aria-label="Ampliar foto de la fachada"></button>
-            <span class="hs" style="left:28.5%;top:58.5%">1</span>
-            <span class="hs" style="left:9%;top:88%">2</span>
+            <span class="hs" style="left:30%;top:26%">1</span>
+            <span class="hs is-fb" style="left:59%;top:64%">2</span>
           </div>
-          <figcaption class="mono"><span>Fig. 05</span><span>Fachada · Toca para ampliar</span></figcaption>
+          <figcaption class="mono"><span>Fig. 05</span><span>Fachada · ALÉVÉ y FB Boxing · Toca para ampliar</span></figcaption>
           <ol class="lg">
-            <li><b>1</b>Letrero luminoso de ALÉVÉ</li>
-            <li><b>2</b>El número 129 en la pared</li>
+            <li><b>1</b>Letrero de ALÉVÉ (Piso 2 · Cycling)</li>
+            <li><b style="background:var(--red);color:#fff">2</b>Ingreso a FB Boxing (Piso 1 · Boxeo)</li>
           </ol>
         </figure>
       </div>
@@ -2769,7 +2771,7 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             <span data-addr>Av. Unión N° 129</span>
           </div>
-          <p class="mut">ALÉVÉ y FB Boxing funcionan en el mismo edificio. Al llegar, ubica el letrero luminoso de ALÉVÉ en el segundo nivel y el número 129 junto al portón.</p>
+          <p class="mut">ALÉVÉ y FB Boxing funcionan en el mismo edificio. Al llegar, ubica el letrero de ALÉVÉ en el segundo nivel y el ingreso abierto de FB Boxing en el primer piso.</p>
           <div class="map-box">
             <iframe id="map-frame" title="Mapa de ubicación: Av. Unión N° 129, Pueblo Nuevo, Chincha" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
@@ -3076,7 +3078,8 @@ const SRC={};
 const foto=n=>SRC[n]||(window.FOTOS&&window.FOTOS[n])||'fotos/'+n+'.jpg';
 const tryLoad=s=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=s});
 const loadFoto=async n=>{
-  const c=window.FOTOS?[window.FOTOS[n]]:['fotos/'+n+'.jpg',window.FOTOS_ALT&&window.FOTOS_ALT[n]];
+  const fUrl=n==='fachada'?'fotos/fachada.jpg?v=2':'fotos/'+n+'.jpg';
+  const c=window.FOTOS?[window.FOTOS[n]]:[fUrl,window.FOTOS_ALT&&window.FOTOS_ALT[n]];
   for(const s of c){if(!s)continue;const im=await tryLoad(s);if(im){SRC[n]=s;return im}}
   return null;
 };
