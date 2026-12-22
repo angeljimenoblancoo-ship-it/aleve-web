@@ -36,7 +36,7 @@
     {
       "@type": "SportsActivityLocation",
       "name": "ALÉVÉ Indoor Cycling y FB Boxing",
-      "description": "Estudio de indoor cycling con luces neón y escuela de boxeo mixto en Pueblo Nuevo, Chincha.",
+      "description": "Estudio de indoor cycling con luces neón (Piso 2) y escuela de boxeo mixto desde los 5 años dirigida por el entrenador nacional José Luis Blanco (Piso 1) en Pueblo Nuevo, Chincha.",
       "url": "https://aleve-fb-web.pages.dev/",
       "image": "https://aleve-fb-web.pages.dev/fotos/flyer-combo-paquetes.jpg",
       "logo": "https://aleve-fb-web.pages.dev/fotos/favicon.png",
@@ -49,9 +49,61 @@
         "addressRegion": "Ica",
         "addressCountry": "PE"
       },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "06:00",
+          "closes": "22:00"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Paquetes y tarifas oficiales ALÉVÉ y FB Boxing",
+        "itemListElement": [
+          {"@type": "Offer", "name": "ALÉVÉ Indoor Cycling - 1 Clase", "price": "10", "priceCurrency": "PEN"},
+          {"@type": "Offer", "name": "ALÉVÉ Indoor Cycling - Pack 7 Clases", "price": "60", "priceCurrency": "PEN"},
+          {"@type": "Offer", "name": "ALÉVÉ Indoor Cycling - Pack 12 Clases", "price": "110", "priceCurrency": "PEN"},
+          {"@type": "Offer", "name": "ALÉVÉ Indoor Cycling - Pack 24 Clases", "price": "224", "priceCurrency": "PEN"},
+          {"@type": "Offer", "name": "FB Boxing - Clase suelta", "price": "12", "priceCurrency": "PEN"},
+          {"@type": "Offer", "name": "FB Boxing - Mes completo (12 clases)", "price": "120", "priceCurrency": "PEN"},
+          {"@type": "Offer", "name": "Pack Starter Combinado ALÉVÉ & FB (1 Ciclo + 2 Box)", "price": "30", "priceCurrency": "PEN"},
+          {"@type": "Offer", "name": "Pack Power Combinado ALÉVÉ & FB (3 Ciclo + 2 Box)", "price": "50", "priceCurrency": "PEN"},
+          {"@type": "Offer", "name": "Pack Elite Combinado ALÉVÉ & FB (5 Ciclo + 5 Box)", "price": "95", "priceCurrency": "PEN"}
+        ]
+      },
       "sameAs": [
         "https://www.instagram.com/aleve_01",
         "https://www.tiktok.com/@aleve_01"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Dónde queda ALÉVÉ Indoor Cycling y FB Boxing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En Av. Unión N° 129, Pueblo Nuevo, Chincha. ALÉVÉ Indoor Cycling está en el segundo piso y FB Boxing en el primer piso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuáles son los horarios de ALÉVÉ Indoor Cycling y FB Boxing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ALÉVÉ Indoor Cycling dicta clases de martes a viernes a las 8:30 a.m., de lunes a viernes a las 6:30 p.m. y 8:00 p.m., y sábados a las 9:00 a.m. FB Boxing atiende de lunes a sábado en horario corrido de 6:00 a.m. a 10:00 p.m."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuestan las clases en ALÉVÉ y FB Boxing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En ALÉVÉ Indoor Cycling: 1 clase S/ 10, 7 clases S/ 60, 12 clases S/ 110 y 24 clases S/ 224. En FB Boxing: clase suelta S/ 12 y mes completo (12 clases) S/ 120. También hay paquetes combinados ALÉVÉ & FB desde S/ 30 (Pack Starter), S/ 50 (Pack Power) y S/ 95 (Pack Elite)."
+          }
+        }
       ]
     }
   ]
