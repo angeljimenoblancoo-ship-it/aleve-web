@@ -1148,6 +1148,8 @@ html:not(.ld) #ld{pointer-events:none}
 .fb-reels.is-aleve .fb-reel:hover{border-color:rgba(255,45,149,.68);box-shadow:0 22px 48px -16px rgba(255,45,149,.48)}
 .fb-reels.is-aleve .fb-reel-cap{background:linear-gradient(180deg,rgba(255,45,149,.1),rgba(14,7,14,.96));border-top-color:rgba(255,45,149,.2)}
 .fb-reels.is-aleve .fb-reel-cap span{color:var(--pink-hi)}
+.fb-reels.is-wide .fb-reel video{aspect-ratio:16/9}
+@media(max-width:860px){.fb-reels.is-wide{grid-auto-columns:minmax(290px,84vw)}}
 /* Gran Inauguración Banner */
 .inaug-banner{
   position:relative;
@@ -2484,6 +2486,40 @@ dialog::backdrop{background:rgba(4,2,7,.93);backdrop-filter:blur(10px)}
     </div>
 
     <div class="fb-reels-head">
+      <h3>Entrenamientos en <em>nuestra sala.</em></h3>
+      <span class="mono mut">Piso 1 · Av. Unión N° 129 · Sacos · Manoplas · Sparring</span>
+    </div>
+    <div class="fb-reels is-wide" id="fbsalareels">
+      <article class="fb-reel">
+        <video src="videos/fb-sala-1.mp4" poster="fotos/fb-sala-reel-1.jpg" controls playsinline preload="metadata" aria-label="Entrenamiento en saco Everlast en la sala de FB Boxing Pueblo Nuevo"></video>
+        <div class="fb-reel-cap"><b>Trabajo en saco · Potencia y resistencia</b><span>Sala 01 · HD</span></div>
+      </article>
+      <article class="fb-reel">
+        <video src="videos/fb-sala-2.mp4" poster="fotos/fb-sala-reel-2.jpg" controls playsinline preload="metadata" aria-label="Sesión de manoplas y técnica con el coach José Luis Blanco en FB Boxing"></video>
+        <div class="fb-reel-cap"><b>Manoplas y técnica · Coach en vivo</b><span>Sala 02 · HD</span></div>
+      </article>
+      <article class="fb-reel">
+        <video src="videos/fb-sala-3.mp4" poster="fotos/fb-sala-reel-3.jpg" controls playsinline preload="metadata" aria-label="Sparring y entrenamiento grupal en la sala de FB Boxing"></video>
+        <div class="fb-reel-cap"><b>Sparring y sala activa · Entrenamiento real</b><span>Sala 03</span></div>
+      </article>
+    </div>
+
+    <div class="fb-gal" id="fbsalagal" style="margin-top:16px">
+      <button type="button" class="fb-shot" data-lb="fbsala1" aria-label="Ampliar foto: Trabajo en saco Everlast en FB Boxing">
+        <img src="fotos/fb-sala-1.jpg" alt="Boxeador entrenando golpeo en saco Everlast dentro de la sala de FB Boxing" loading="lazy">
+        <span class="fb-shot-cap"><small>Sacos Everlast</small><b>Potencia en cada round</b></span>
+      </button>
+      <button type="button" class="fb-shot" data-lb="fbsala2" aria-label="Ampliar foto: Combinaciones en manoplas con José Luis Blanco">
+        <img src="fotos/fb-sala-2.jpg" alt="Entrenamiento de combinaciones en manoplas con José Luis Blanco en FB Boxing" loading="lazy">
+        <span class="fb-shot-cap"><small>Manoplas en vivo</small><b>Combinaciones y reflejos</b></span>
+      </button>
+      <button type="button" class="fb-shot" data-lb="fbsala3" aria-label="Ampliar foto: Técnica de golpeo recto y guardia en FB Boxing">
+        <img src="fotos/fb-sala-3.jpg" alt="Práctica de técnica de golpeo y guardia dirigida en FB Boxing Pueblo Nuevo" loading="lazy">
+        <span class="fb-shot-cap"><small>Técnica real</small><b>Dirección personalizada</b></span>
+      </button>
+    </div>
+
+    <div class="fb-reels-head">
       <h3>José Luis Blanco <em>en acción.</em></h3>
       <span class="mono mut">Manoplas · Técnica · Ritmo real</span>
     </div>
@@ -3060,7 +3096,7 @@ function fbStatus(){
 fbStatus();setInterval(fbStatus,60000);
 
 // Pausar otros videos (ALÉVÉ y FB Boxing) cuando uno se reproduce y ubicar el frame inicial exacto
-const fbVids=$$('#alevereels video, #fbreels video');
+const fbVids=$$('#alevereels video, #fbsalareels video, #fbreels video');
 fbVids.forEach(v=>{
   const st=+v.dataset.start||0;
   if(st){
@@ -3141,6 +3177,9 @@ Promise.all(names.map(loadFoto)).then(ims=>{
   if(got.fblogo){addLb('fblogo',SRC.fblogo,CAP.fblogo);$('#fbbig').addEventListener('click',()=>openLb('fblogo'))}
   if($('#fbcoach')){addLb('coachfb','fotos/coach-fb.jpg','José Luis Blanco · Entrenador Nacional (FDPB)');$('#fbcoach').addEventListener('click',()=>openLb('coachfb'))}
   [
+    ['fbsala1','fotos/fb-sala-1.jpg','FB Boxing Pueblo Nuevo · Trabajo en sacos Everlast'],
+    ['fbsala2','fotos/fb-sala-2.jpg','FB Boxing Pueblo Nuevo · Combinaciones en manoplas'],
+    ['fbsala3','fotos/fb-sala-3.jpg','FB Boxing Pueblo Nuevo · Técnica y guardia en vivo'],
     ['fbtr1','fotos/fb-trayectoria-1.jpg','FDPB · Sesión de sparring Preselección Nacional'],
     ['fbtr2','fotos/fb-trayectoria-2.jpg','Boxeo Mixto · Preselección Mayores FDPB'],
     ['fbtr3','fotos/fb-trayectoria-3.jpg','Campeones en el ring · Trofeo y diploma FDPB'],
